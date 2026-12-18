@@ -69,7 +69,7 @@ h1 b:nth-child(1){color:var(--blue)}h1 b:nth-child(2){color:var(--yellow)}h1 b:n
 .room b{color:var(--ink);letter-spacing:2px}
 </style>
 <p class="net" id="net" hidden></p>
-<header><h1><b>L</b><b>U</b><b>D</b><b>O</b></h1><span class="room" id="roomTag"></span><span style="display:flex;gap:8px"><button class="btn" id="panelBtn">Hide panel</button><button class="btn" id="sndBtn">Sound on</button><button class="btn" id="menuBtn">Menu</button></span></header>
+<header><span class="brand"><h1><b>L</b><b>U</b><b>D</b><b>O</b></h1><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><span style="display:flex;gap:8px"><button class="btn" id="panelBtn">Hide panel</button><button class="btn" id="sndBtn">Sound on</button><button class="btn" id="menuBtn">Menu</button></span></header>
 
 <style>
 main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;padding:0 14px 30px;width:100%;max-width:1100px}
@@ -165,10 +165,12 @@ summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
 .set .seat{margin-bottom:8px}
 .set label{font-weight:500}
 .set select{width:9.5em}
+.credit{margin:10px 0 0;font-size:13px;color:#9aa3b2;letter-spacing:.02em}.credit b{color:#e6e9ef;font-weight:700}.credit.top{margin:-4px 0 12px;font-size:13.5px}.brand{display:flex;flex-direction:column;gap:2px;line-height:1}.credit.hd{margin:0;font-size:12px;white-space:nowrap}
 </style>
 <div class="ov" id="menu">
   <div class="modal">
     <h2>Play Ludo</h2>
+    <p class="credit top">Made by <b>Near</b> &amp; <b>Azadar</b></p>
     <p>Play friends online, pass one device around, or take on the computer.</p>
     <label class="field" for="nameIn">Your name</label>
     <div class="row"><input id="nameIn" maxlength="16" placeholder="Player" autocomplete="nickname"></div>
