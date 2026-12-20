@@ -6,7 +6,7 @@
 <title>Ludo</title>
 <meta name="claude:search" content="A playable Ludo board game for two to four players, online with friends through a shared room code, offline on one device, or against computer opponents, with advanced rule settings such as one or two dice and extra turns for captures. Players roll dice, move tokens around a classic cross-shaped board, capture rivals and race to the centre. Bright red, green, yellow and blue board on a deep navy table, similar to Ludo King or Parcheesi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1b1b1b;--panel:#262626;--ink:#f5f5f5;--mute:#a3a3a3;--red:#ef4444;--green:#22c55e;--yellow:#facc15;--blue:#3b82f6}
 *{box-sizing:border-box;min-width:0}
@@ -72,6 +72,16 @@ body{background:radial-gradient(1200px 700px at 35% 20%,#2c2f3a 0,#1b1b1b 55%,#1
 .sech{margin:14px 0 8px;font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 #specList .seat{min-height:36px;margin-bottom:6px}#specList .seat .who{justify-content:flex-start}
 .f4t #menuErr{color:var(--mute);font-size:16px}
+/* Old English wordmark */
+.logo{display:flex;align-items:center;gap:12px}
+.logo-die{width:46px;height:46px;flex:none;transform:rotate(-9deg);filter:drop-shadow(0 4px 6px #000a);transition:transform .35s cubic-bezier(.3,.7,.4,1)}
+.logo:hover .logo-die{transform:rotate(14deg) scale(1.08)}
+header h1,.ov .modal h2{font-family:'UnifrakturCook','UnifrakturMaguntia','Old English Text MT','Blackadder ITC',Georgia,serif;font-weight:700}
+header h1{font-size:58px;line-height:.9;letter-spacing:3px;display:flex;align-items:baseline}
+header h1 b{font-weight:700;text-shadow:0 1px 0 #ffffff55,0 2px 0 var(--sd),0 4px 0 var(--sd),0 8px 10px #000c}
+header h1 b:nth-child(1){--sd:#1e3a8a}header h1 b:nth-child(2){--sd:#854d0e}header h1 b:nth-child(3){--sd:#14532d}header h1 b:nth-child(4){--sd:#7f1d1d}
+.ov .modal h2{font-size:42px;line-height:1;letter-spacing:1px}
+@media (max-width:520px){header h1{font-size:42px}.logo-die{width:36px;height:36px}.ov .modal h2{font-size:36px}}
 </style>
 </head>
 <body>
@@ -88,7 +98,7 @@ h1 b:nth-child(1){color:var(--blue)}h1 b:nth-child(2){color:var(--yellow)}h1 b:n
 .room b{color:var(--ink);letter-spacing:2px}
 </style>
 <p class="net" id="net" hidden></p>
-<header><span class="brand"><h1><b>L</b><b>U</b><b>D</b><b>O</b></h1><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><span style="display:flex;gap:8px"><button class="btn" id="panelBtn">Hide panel</button><button class="btn" id="sndBtn">Sound on</button><button class="btn" id="menuBtn">Menu</button></span></header>
+<header><span class="brand"><span class="logo"><svg class="logo-die" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#f7f8fb" stroke="#00000040" stroke-width="1.5"/><circle cx="15" cy="15" r="4.2" fill="#3b82f6"/><circle cx="33" cy="15" r="4.2" fill="#facc15"/><circle cx="15" cy="33" r="4.2" fill="#ef4444"/><circle cx="33" cy="33" r="4.2" fill="#22c55e"/><circle cx="24" cy="24" r="4.2" fill="#1b1b1b"/></svg><h1><b>L</b><b>u</b><b>d</b><b>o</b></h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><span style="display:flex;gap:8px"><button class="btn" id="panelBtn">Hide panel</button><button class="btn" id="sndBtn">Sound on</button><button class="btn" id="menuBtn">Menu</button></span></header>
 
 <style>
 main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;padding:0 14px 30px;width:100%;max-width:1100px}
