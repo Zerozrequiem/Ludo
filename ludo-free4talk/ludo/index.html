@@ -53,7 +53,7 @@ body{background:radial-gradient(1200px 700px at 35% 20%,#2c2f3a 0,#1b1b1b 55%,#1
 .die.used .f{filter:brightness(.5) saturate(.4)}
 .ava{background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 45%,#111 120%)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.pf{border:0;background:transparent;display:block;max-width:100%}
+.pf{border:0;background:transparent;display:block;max-width:100%;color-scheme:normal}
 .f4t .ava,.f4t .mini{overflow:hidden}
 .ava .pf,.mini .pf{width:100%;height:100%}
 .nmrow{display:flex;align-items:center;gap:6px}
@@ -68,7 +68,7 @@ body{background:radial-gradient(1200px 700px at 35% 20%,#2c2f3a 0,#1b1b1b 55%,#1
 .winwho[hidden]{display:none}
 .winwho .pf-avatar{width:40px;height:40px;border-radius:10px;flex:none}
 .winwho .pf-name{width:170px;height:30px}
-.f4only{display:none}.f4t .f4only{display:revert}
+.f4only{display:none}.f4t .f4only{display:revert}.f4t .f4only[hidden]{display:none}
 .sech{margin:14px 0 8px;font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 #specList .seat{min-height:36px;margin-bottom:6px}#specList .seat .who{justify-content:flex-start}
 .f4t #menuErr{color:var(--mute);font-size:16px}
@@ -334,7 +334,7 @@ const PFB='https://www.free4talk.com/external-app-client.html';
 function pfFrame(type,id,o){
   o=o||{};
   let q='type='+type+'&id='+encodeURIComponent(id);
-  if(type==='name')q+='&fontSize='+(o.fs||'16px')+'&fontWeight=600&color=%23f5f5f5&textAlign=left&whiteSpace=nowrap&overflow=hidden&textOverflow=ellipsis';
+  if(type==='name')q+='&fontSize='+(o.fs||'16px')+'&fontFamily=system-ui%2C%20%27Segoe%20UI%27%2C%20Roboto%2C%20sans-serif&fontWeight=600&color=%23f5f5f5&textAlign=left&whiteSpace=nowrap&overflow=hidden&textOverflow=ellipsis';
   else q+='&width=100%25&height=100%25';
   const f=document.createElement('iframe');
   f.src=PFB+'?'+q;
