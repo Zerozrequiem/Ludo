@@ -548,7 +548,6 @@ dialog::backdrop,#win{background:#0b0b09a3;backdrop-filter:blur(5px)}
 .token .sculpt{position:absolute;inset:0;filter:drop-shadow(0 .12cqw .09cqw #0805039e);transition:transform .12s}
 .token.mv.inspecting .sculpt,.token.mv:focus-visible .sculpt{transform:translateY(-6%) scale(1.06)}
 .token.mv:has(.sculpt):before{inset:2% 0 0;border-radius:47%}
-.token.tight .sculpt{transform:scaleX(.83)}
 .token.mv .sculpt{filter:drop-shadow(0 0 .14cqw #ffffe6)}
 #closet{width:min(520px,94vw);max-height:92dvh;padding:clamp(16px,4vw,26px);overflow:auto}
 #closet h2{margin:0;font:700 clamp(30px,5vw,41px)/1.1 UnifrakturCook,Georgia,serif;letter-spacing:0;color:#fff2da}
@@ -601,11 +600,6 @@ header{height:var(--head);gap:8px}
 header h1{font-size:clamp(32px,4.8dvh,46px)}
 main{padding:0 0 7px;gap:var(--gap)}
 .side{flex:none}
-.token.pile:not([hidden]){pointer-events:auto;cursor:help}
-.token.pile.mv{cursor:pointer}
-.qty{position:absolute;display:grid;place-items:center;right:-6%;bottom:0;height:clamp(13px,calc(var(--k)*3.1cqw),26px);min-width:clamp(13px,calc(var(--k)*3.1cqw),26px);padding:0 2px;border:1px solid #fff7dc;border-radius:99px;background:#181815;color:white;font:800 clamp(10px,calc(var(--k)*2.15cqw),19px)/1 DM,system-ui;box-shadow:0 1px 2px #0008;pointer-events:none}
-.bands{position:absolute;left:0;top:0;width:23%;height:86%;display:flex;flex-direction:column;border:1px solid #fff;border-radius:6px;overflow:hidden;box-shadow:0 0 1px 1px #1119;pointer-events:none}
-.bands i{flex:1}
 #quick{display:none;flex-wrap:wrap;gap:5px}
 #quick button{border:1px solid #ccb99466;border-radius:7px;background:#27251f;color:var(--ink);padding:5px 8px;min-height:36px;font-size:13px;font-weight:600}
 #quick .qd{min-width:36px;background:#fbfaf4;color:#211d15;font-size:16px}
@@ -668,9 +662,25 @@ main{padding:0 0 7px;gap:var(--gap)}
 #win .modal,.finishRow{animation-fill-mode:backwards}
 .finishName strong{overflow:visible}
 #quick .qm[aria-pressed="true"]{background:var(--gold);color:#20190f}
-@media(max-width:520px){.qty{height:15px;min-width:15px;font-size:11px;right:-12%;bottom:-5%}.f4t #manage .ico{display:block}}
+@media(max-width:520px){.f4t #manage .ico{display:block}}
 @media(max-width:480px){#win .finishRow{gap:8px}.finishName .pf-name{height:22px}}
 </style>
+<style>/* Fixed centres prevent the short rows of an occupied tile drifting down. */
+.token.shared{transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--s));pointer-events:auto;touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+.token.shared>svg{pointer-events:none}
+.token.shared.mv::before{inset:4% 17%;background:#ffedb92b;box-shadow:0 0 0 .10cqw #302419,0 0 0 .27cqw #fff9df,0 0 0 .34cqw #261f1788}
+.token.shared.mv:is(.inspecting,:focus-visible)::before{background:#f7d18799;box-shadow:0 0 0 .12cqw #261f17,0 0 0 .36cqw #ffe195,0 0 0 .5cqw #261f17}
+.token.shared.mv::after{display:none}
+.token.shared.mv.inspecting svg{transform:translateY(-2%);filter:brightness(1.16)}
+#pawnLens{position:fixed;pointer-events:none;z-index:18;display:grid;gap:3px 1px;padding:8px 10px;border:1px solid #cdb48a;border-radius:10px;background:linear-gradient(155deg,#332e27,#151412);box-shadow:0 6px 24px #09060380}
+#pawnLens[hidden]{display:none}
+#pawnLens svg{width:min(11vw,40px);height:auto;display:block}
+/* Adjacent figures split the usable area at the midpoint between them. */
+.token.shared,.token.shared.mv{pointer-events:none}
+.token.shared::after,.token.shared.mv::after{content:'';display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--hitX);height:var(--hitY);pointer-events:auto}
+#quick .pieceChoice{display:grid;place-items:center;min-width:36px;height:36px;padding:1px 3px}
+#quick .pieceChoice svg{height:32px;width:28px}
+</style><div id="pawnLens" aria-hidden="true" hidden></div>
 <div class="ov" id="menu">
   <div class="modal">
     <div class="welcome"><h2>Ludo</h2><p class="credit top">Made by <b>Near</b> &amp; <b>Azadar</b></p>
@@ -1022,7 +1032,7 @@ function dress(b,p,ti){
  const s=getFigure(p),k=p.color;
  if(b.dataset.figure===s&&b.dataset.color===k)return;
  b.dataset.figure=s;b.dataset.color=k;
- b.innerHTML=piece(s,k);b._pile='';
+ b.innerHTML=piece(s,k);
  b.setAttribute('aria-label',NAME[k]+' '+titleFor(s)+' pawn '+(ti+1));
 }
 const closet=$('closet');
@@ -1151,6 +1161,8 @@ function showPreview(pi,ti,pin=false){
  if(!legalPreview(pi,ti))return;
  const p=players[pi],v=dice[sel],start=p.tokens[ti];
  const {points,end}=routeFor(p,ti,v);
+ const source=tokEls.find(t=>t.pi===pi&&t.ti===ti)?.el;
+ if(source?._group){points[0][0]+=source._dx;points[0][1]+=source._dy}
  const [x,y]=points.at(-1),el=tokEls.find(t=>t.pi===pi&&t.ti===ti).el;
  clearPreview();
  $('quick').querySelectorAll('[data-move]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.move===ti)));
@@ -1161,10 +1173,38 @@ function showPreview(pi,ti,pin=false){
  const a=absPos(p.color,end),capture=end<=G.LAST&&!isSafe(a)&&players.some(q=>q!==p&&!mate(p,q)&&q.tokens.some(t=>t>=0&&t<=G.LAST&&absPos(q.color,t)===a));
  const what=start<0?'Leave base':v+(v===1?' step':' steps');
  const result=end===G.FIN?' · Home':capture?' · Capture':end<=G.LAST&&isSafe(a)?' · Safe':'';
- $('previewNote').textContent=(el._pile?el._pile+' · ':'')+what+result+(pin?' · Tap again to move':'');
+ $('previewNote').textContent=what+result+(pin?' · Tap again to move':'');
  $('previewNote').hidden=false;$('hint').hidden=true
 }
+// Hold to inspect a crowded tile without changing the board or choosing a move.
+let holdTimer, heldPawn, lensTarget;
+function hideLens(){
+ clearTimeout(holdTimer);
+ heldPawn=null;
+ if(lensTarget){$('pawnLens').hidden=true;$('pawnLens').innerHTML='';lensTarget=null}
+}
+function inspectTile(el){
+ const group=el._group;
+ if(!group||!el.isConnected||heldPawn!==el)return;
+ const lens=$('pawnLens'),rect=el.getBoundingClientRect();
+ lensTarget=el;el._inspected=true;
+ const cols=group.length<=6?group.length:Math.ceil(group.length/Math.ceil(group.length/6));
+ lens.style.gridTemplateColumns='repeat('+cols+',1fr)';
+ lens.innerHTML=group.map(({t})=>{const p=players[t.pi];return piece(getFigure(p),p.color)}).join('');
+ lens.hidden=false;
+ lens.style.left=Math.max(6,Math.min(innerWidth-lens.offsetWidth-6,rect.left+rect.width/2-lens.offsetWidth/2))+'px';
+ lens.style.top=(rect.top>lens.offsetHeight+24?rect.top-lens.offsetHeight-16:rect.bottom+20)+'px';
+}
+function watchTile(el,e){
+ hideLens();el._inspected=false;
+ if(!el._group||e.button!==0)return;
+ heldPawn=el;holdTimer=setTimeout(()=>inspectTile(el),400);
+}
+for(const event of ['pointerup','pointercancel','blur','resize','scroll'])window.addEventListener(event,hideLens,event!=='blur');
+
 function wirePawn(el,pi,ti){
+ el.addEventListener('pointerdown',e=>watchTile(el,e));
+ el.addEventListener('contextmenu',e=>{if(el._group)e.preventDefault()});
  let pressed='';
  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){touchMode=false;if(!preview?.pin)showPreview(pi,ti)}});
  el.addEventListener('pointerleave',()=>{if(preview?.el===el&&!preview.pin)clearPreview()});
@@ -1173,7 +1213,7 @@ function wirePawn(el,pi,ti){
  el.addEventListener('pointerdown',e=>{pressed=e.pointerType;touchMode=pressed==='touch'||pressed==='pen'});
  el.addEventListener('pointercancel',()=>{pressed=''});
  el.addEventListener('click',e=>{
-  if(el._pile&&!el.classList.contains('mv')){notifyUI(el._pile);return}
+  if(el._inspected&&(e.detail!==0||e.pointerType)){el._inspected=false;return}
   const input=e.pointerType||pressed;pressed='';
   const touch=input==='touch'||input==='pen'||(!input&&e.detail>0&&window.matchMedia?.('(hover:none)').matches);
   if(touch&&legalPreview(pi,ti)&&!(preview?.pin&&preview.el===el&&preview.die===sel)){showPreview(pi,ti,true);return}
@@ -1184,6 +1224,7 @@ document.addEventListener('pointerdown',e=>{if(preview&&!e.target.closest('.toke
 document.addEventListener('keydown',e=>{if(e.key==='Escape')clearPreview()});
 
 function buildTokens(){
+  hideLens();
   clearPreview();
   prevSnap=null;
   const box=$('tokens');box.innerHTML='';tokEls=[];
@@ -1224,12 +1265,13 @@ function log(m){logs.unshift(m);logs=logs.slice(0,6);}
 function quickMoves(p,indices){
  const box=$('quick');
  if(!indices.length){box.hidden=true;box._sig='';return}
- const options=indices.filter((i,j)=>indices.findIndex(n=>p.tokens[n]===p.tokens[i])===j);
- const sig=[p.color,sel,dice.join(),used.join(),p.tokens.join(),options.join()].join('|');
+ const inCrowd=i=>tokEls.find(t=>t.pi===cur&&t.ti===i)?.el._group?.length>4;
+ const options=indices.filter((i,j)=>inCrowd(i)||indices.findIndex(n=>p.tokens[n]===p.tokens[i])===j);
+ const sig=[p.color,getFigure(p),sel,dice.join(),used.join(),p.tokens.join(),options.join(),indices.map(inCrowd).join()].join('|');
  if(sig===box._sig)return;
  box.hidden=false;box._sig=sig;
  box.innerHTML=(dice.length>1?usableDice(p).map(i=>'<button class="qd" data-die="'+i+'" aria-label="Select die '+(i+1)+', '+dice[i]+'" aria-pressed="'+(i===sel)+'">'+dice[i]+'</button>').join(''):'')+
- options.map(i=>'<button class="qm" data-move="'+i+'">'+(p.tokens[i]===-1?'Base':options.length===1?'Move '+dice[sel]:p.tokens[i]===0?'Start':(G.FIN-p.tokens[i])+' left')+'</button>').join('');
+ options.map(i=>inCrowd(i)?'<button class="qm pieceChoice" aria-label="'+NAME[p.color]+' pawn '+(i+1)+'" data-move="'+i+'">'+piece(getFigure(p),p.color)+'</button>':'<button class="qm" data-move="'+i+'">'+(p.tokens[i]===-1?'Base':options.length===1?'Move '+dice[sel]:p.tokens[i]===0?'Start':(G.FIN-p.tokens[i])+' left')+'</button>').join('');
  box.querySelectorAll('[data-move]').forEach(b=>{
   const i=+b.dataset.move;
   b.onpointerenter=e=>{if(e.pointerType==='mouse')showPreview(cur,i)};
@@ -1244,6 +1286,7 @@ function quickMoves(p,indices){
 }
 
 function render(){
+  if(heldPawn&&!heldPawn.isConnected)hideLens();
   if(preview&&(!legalPreview(preview.pi,preview.ti)||preview.die!==sel||preview.v!==dice[sel]||preview.start!==players[cur].tokens[preview.ti]||preview.gameId!==gameId))clearPreview();
   const p=players[cur],mine=isMine(p);
   const mvSet=phase==='move'&&mine?movableFor(p,sel):[];
@@ -1254,37 +1297,32 @@ function render(){
     const key=pos===-1?`b${t.pi}${t.ti}`:`${y},${x}`;
     (groups[key]=groups[key]||[]).push({t,y,x});
   }
-  // Select the playable colour first. Same-colour pawns on the same square
-  // have identical legal moves, so one full-size control covers all of them.
+  // Each element retains its own player, piece index and hit area. The offsets
+  // are visual only. Track, home lane and finish coordinates remain unchanged.
   for(const g of Object.values(groups)){
     const n=g.length;
-    const count=new Map();
-    for(const {t} of g){const c=players[t.pi].color;count.set(c,(count.get(c)||0)+1)}
-    const preferred=phase==='move'||phase==='anim'?cur:players.findIndex(p=>p.color===viewColor());
-    g.sort((a,b)=>Number(b.t.pi===preferred)-Number(a.t.pi===preferred)||a.t.pi-b.t.pi||a.t.ti-b.t.ti);
-    const details=[...count].map(([c,v])=>NAME[c]+' × '+v).join(' · ');
+    const rows=n<=2?1:Math.max(2,Math.round(Math.sqrt(n*.66)));
+    const cols=Math.ceil(n/rows);
+    const sx=n===2?.47:1/cols,sy=1/rows;
+    const scale=n===1?1:n===2?.77:Math.min(.975/rows,1.48/cols);
+    // Keep positions independent of whose turn it is. Short rows are centred.
+    let row=0,first=0,len=Math.floor(n/rows);
     g.forEach(({t,y,x},k)=>{
-      const el=t.el,c=players[t.pi].color;
-      el.hidden=k>0;el.classList.toggle('pile',n>1&&!k);
-      const sig=n>1&&!k?details:'';
-      if(el._pile!==sig){
-       el.querySelector('.qty')?.remove?.();el.querySelector('.bands')?.remove?.();
-       el._pile=sig;el.title=sig;
-       if(sig){
-         el.insertAdjacentHTML('beforeend','<span class="qty" aria-hidden="true">'+n+'</span>'+(count.size>1?'<span class="bands">'+[...count.keys()].map(col=>'<i style="background:'+enamel[col]+'"></i>').join('')+'</span>':''));
-       }
-      }
-      el.setAttribute('aria-label',sig?details+(t.pi===cur?' · '+NAME[c]+' to move':''):NAME[c]+' pawn '+(t.ti+1));
+      if(k>=first+len){first+=len;row++;len=Math.floor((n-first)/(rows-row))}
+      const dx=(k-first-(len-1)/2)*sx,dy=(row-(rows-1)/2)*sy;
+      const el=t.el,s=scale;
+      el.classList.toggle('shared',n>1);
+      el._group=n>1?g:null;
+      el._dx=dx;el._dy=dy;
+      if(n>1){el.style.setProperty("--hitX",(n>12?72:100)*sx/(.96*s)+"%");el.style.setProperty("--hitY",(n>12?72:100)*sy/(1.08*s)+"%")}
       el.style.zIndex=n>1?'4':'';
-      const dx=0,dy=0,s=1;
-
       const L=(x+dx)/G.S*100,T=(y+dy)/G.S*100,pl=t.el._l,pt=t.el._t;
       if(pl!==undefined&&(Math.abs(pl-L)>.01||Math.abs(pt-T)>.01)){const d=Math.hypot(L-pl,T-pt),cell=100/G.S;
         t.el.style.transitionDuration=(d<cell*1.4?.094:Math.min(.28,.1+d*.005))+'s';
         if(d>cell*.5&&d<cell*1.4){t.el.classList.remove('hop');void t.el.offsetWidth;t.el.classList.add('hop');}}
       t.el._l=L;t.el._t=T;t.el.style.left=L+'%';t.el.style.top=T+'%';
       t.el.style.setProperty('--s',s);
-      const mv=!k&&t.pi===cur&&mvSet.includes(t.ti);
+      const mv=t.pi===cur&&mvSet.includes(t.ti);
       t.el.classList.toggle('mv',mv);t.el.setAttribute('aria-disabled',String(!mv));t.el.tabIndex=mv?0:-1;
     });
   }
