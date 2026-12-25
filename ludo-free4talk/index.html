@@ -109,7 +109,7 @@ h1 b:nth-child(1){color:var(--blue)}h1 b:nth-child(2){color:var(--yellow)}h1 b:n
 .room b{color:var(--ink);letter-spacing:2px}
 </style>
 <p id="notice" role="status" hidden></p><p class="net" id="net" hidden></p>
-<header><span class="brand"><span class="logo"><h1>Ludo</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn" id="pawnBtn" aria-label="Change pawns" title="Change pawns" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21v-2q0-2 2-2h10q2 0 2 2v2zM7 17q3-3 3-7h4q0 4 3 7M8 10h8"/><circle cx="12" cy="6" r="3.8"/></svg><span>Pawns</span></button><button class="btn f4only" id="manage" title="Table" aria-label="Table"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Table</span></button><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button><button id="endBtn" class="btn" hidden>End game</button></nav></header>
+<header><span class="brand"><span class="logo"><h1>Ludo</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn f4only" id="manage" title="Manage room" aria-label="Manage room"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Manage room</span><small id="roomCount"></small></button><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button><button id="endBtn" class="btn" hidden>End game</button></nav></header>
 
 <style>
 main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;padding:0 14px 30px;width:100%;max-width:1100px}
@@ -866,6 +866,46 @@ html{overflow-x:clip}
 @media(min-width:520px) and (min-aspect-ratio:6/5) and (max-width:679px){
  #dieRead:not([hidden])+#tmr:not(:empty){padding-left:3px;margin-left:1px}
 }
+</style><style>.seatReady,.readyMark{display:inline-flex;align-items:center;justify-content:center;flex:none;font:600 12px DM,sans-serif;color:#9de6c1}
+.seatReady{min-height:34px;min-width:65px;padding:5px;color:var(--ink);border:1px solid #dabe8c62;background:#d9b46b0e;border-radius:8px;cursor:pointer}
+.seatReady:hover,.seatReady:focus-visible{border-color:var(--gold)}
+.seatReady[aria-pressed=true],.readyMark{color:#9de6c1;border-color:#7adaae77;background:#4cca9314}
+.readyMark{height:20px;width:20px;border-radius:50%}
+.f4t nav #manage.btn{width:auto;gap:6px;padding-inline:9px;font-size:12px;white-space:nowrap}
+.f4t nav #manage.btn span{display:inline}
+#roomCount{display:none;color:var(--gold);font:600 12px DM,sans-serif;margin-left:auto}
+@media(min-width:1050px) and (min-height:490px) and (min-aspect-ratio:2/1){
+ .f4t body:not(.nopanel) nav #manage.btn{width:100%;font-size:13px;gap:7px}
+ body:not(.nopanel) #roomCount{display:inline}
+}
+@media(max-width:530px){
+ #seatList .lineup{gap:4px}
+ #seatList .editSeat,#seatList .fixedSeat{width:80px}
+ .seatReady{min-width:51px;font-size:11px;padding:4px 2px}
+ .lineup:has(.seatReady) .who .sfx{display:none}
+ .lineup:has(.seatReady) .who .pf-name{width:0}
+}
+@media(max-width:365px){
+ #seatList .editSeat,#seatList .fixedSeat{width:71px;font-size:11px}
+ #seatList .lineup .who .pf-avatar{width:22px;height:22px}
+ .lineup .sidePick{min-width:36px}
+}
+@media(max-width:370px),(min-width:520px) and (max-width:1100px) and (min-aspect-ratio:6/5){
+ .f4t nav #manage.btn .ico{display:none}
+ .f4t nav #manage.btn{padding:0 5px;font-size:11px}
+}
+@media(min-width:520px) and (max-width:1030px) and (min-aspect-ratio:6/5){
+ .f4t header .brand{display:none}
+ .f4t nav{margin:auto}
+}
+@media(min-width:520px) and (max-width:764px) and (min-aspect-ratio:6/5){
+ .f4t nav #manage.btn{width:61px;white-space:normal;line-height:1.1}
+}
+@media(min-width:520px) and (min-aspect-ratio:6/5),(min-width:961px){
+ .f4t body.nopanel nav #manage.btn{width:64px;white-space:normal;line-height:1.1}
+ .f4t body.nopanel nav #manage.btn .ico{display:none}
+ .f4t body.nopanel .credit,.f4t body.nopanel .room{display:none}
+}
 </style><div id="pawnLens" aria-hidden="true" hidden></div>
 <div class="ov" id="menu">
   <div class="modal">
@@ -901,7 +941,7 @@ html{overflow-x:clip}
     <div class="code" id="roomCode"></div>
     <div class="row"><input id="linkOut" readonly aria-label="Invite link"><button class="btn" id="copyBtn">Copy link</button></div>
     <div class="seat"><label for="nCount">Number of players</label><select id="nCount"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option></select></div>
-    <div class="topline f4only"><h3>Players</h3><button id="lobbyManage" class="btn slim">Manage table</button></div>
+    <div class="topline f4only"><h3>Players</h3><button id="lobbyManage" class="btn slim">Manage room</button></div>
     <div id="swapNote" hidden></div><div id="seatList"></div>
     <h3 class="sech f4only">Spectating</h3>
     <div id="specList" class="f4only"></div>
@@ -917,7 +957,7 @@ html{overflow-x:clip}
 <div class="topline"><h2 id="figureTitle">Choose your pawn</h2><button id="closeCloset" class="btn" aria-label="Close">×</button></div>
 <div id="fitOwner"><span id="fitDot" class="dot"></span><span id="fitName"></span><select id="fitSeat" aria-label="Choose a seat"></select></div>
 <div id="swatches" hidden></div><div id="fitChoices"></div><p id="fitNote"></p></dialog>
-<dialog id="tools" aria-labelledby="toolsTitle"><div class="topline"><h2 id="toolsTitle">Table members</h2><button class="btn" id="closeTools" aria-label="Close">×</button></div><div id="toolBody"></div></dialog>
+<dialog id="tools" aria-labelledby="toolsTitle"><div class="topline"><h2 id="toolsTitle">Manage room</h2><button class="btn" id="closeTools" aria-label="Close">×</button></div><div id="toolBody"></div></dialog>
 <div class="ov" id="win" hidden>
   <div class="modal" style="text-align:center">
 <div id="glints" aria-hidden="true"></div>
@@ -1032,7 +1072,7 @@ function renderRoster(){
     row.dataset.ink=cfg.colours?.[q.color];row.className='pl'+(i===cur?' cur':'');row.style.setProperty('--player',HEX[q.color]);
     row.querySelector('.sfx').textContent=[q.ai?'Bot':'',mode!=='local'&&isMine(q)?'You':'',F4()&&q.pid===lead?'Host':''].filter(Boolean).join(' · ');
     row.querySelector('.sub').innerHTML=`${teamsOn()?`<span class="tchip" style="--t:${TEAMC[q.team]}">Team ${TEAMN[q.team]}</span> `:''}${q.place?`<b class="place">${ORD(q.place)}</b> `:''}${q.ai||mode==='local'?'':`<span class="stripe">${NAME[q.color]}</span> · `}${q.caps||0} ${q.caps===1?'capture':'captures'} · ${q.tokens.filter(t=>t===G.FIN).length}/${q.tokens.length} home`;
-    row.querySelector('.rmw').innerHTML=mode!=='guest'&&players.length>2&&!q.place&&!(mode==='host'&&q.owner==='local')?`<button class="rm" data-rm="${i}" ${canEdit()?'':'disabled'} aria-label="Remove ${esc(q.name)}">×</button>`:'';
+    row.querySelector('.rmw').innerHTML=mode!=='guest'&&players.length>2&&!q.place&&!(mode==='host'&&q.owner==='local')?`<button class="rm" data-rm="${q.color}" ${canEdit()?'':'disabled'} aria-label="Remove ${esc(q.name)}">×</button>`:'';
     if(box.children[i]!==row)box.insertBefore(row,box.children[i]||null);
   });
 }
@@ -1210,25 +1250,34 @@ function changePick(a,own,host){
  const k=a.k,keys=liveKeys(),local=mode==='local';
  if(started||!keys.includes(k)||!(local||k===own||(host&&seats[k].kind==='open')))return false;
  const sides=cfg.sides,to=a.to,trade=cfg.trade;
- if(a.op==='colour'){
+ if(a.op==='ready'){
+   if(local||k!==own||seats[k].kind==='open'||typeof to!=='boolean')return false;
+   seats[k].ready=to;
+ }else if(a.op==='colour'){
    if(!swatches.includes(to))return false;
    const other=ALLC.find(q=>cfg.colours[q]===to);
    if(other===k)return true;
    if(other&&keys.includes(other)&&!local&&seats[other].kind!=='open')return false;
    if(other)cfg.colours[other]=cfg.colours[k];
-   cfg.colours[k]=to;applyColours(cfg.colours);
+   cfg.colours[k]=to;applyColours(cfg.colours);if(!local)seats[k].ready=false;
  }else if(a.op==='figure'&&validFigure(to)&&host&&!local&&seats[k].kind==='open'){
    seats[k].skin=to
  }else if(cfg.teams&&keys.length>=required()){
    if(a.op==='answer'){
      if(!trade||a.nonce!==trade.nonce||![trade.from,trade.to].includes(k))return false;
-     if(a.yes&&k===trade.to)[sides[k],sides[trade.from]]=[sides[trade.from],sides[k]];
+     if(a.yes&&k===trade.to){
+       [sides[k],sides[trade.from]]=[sides[trade.from],sides[k]];
+       seats[k].ready=seats[trade.from].ready=false
+     }
      delete cfg.trade
    }else if(trade)return false;
    else if(a.op==='join'&&Number.isInteger(to)&&to>=0&&to<countSides(keys.length)&&keys.filter(q=>sides[q]===to).length<cfg.teams){
-     sides[k]=to
+     sides[k]=to;if(!local)seats[k].ready=false
    }else if(a.op==='swap'&&keys.includes(to)&&sides[k]!==sides[to]){
-     if(local||seats[to].kind==='open') [sides[k],sides[to]]=[sides[to],sides[k]];
+     if(local||seats[to].kind==='open'){
+       [sides[k],sides[to]]=[sides[to],sides[k]];
+       if(!local)seats[k].ready=false
+     }
      else cfg.trade={from:k,to,nonce:newCode()}
    }else return false
  }else return false;
@@ -1281,6 +1330,7 @@ $('sideChoices').onclick=e=>{
 $('closeSquad').onclick=()=>$('squad').close();
 for(const el of [$('seatList'),$('seats')])el.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.readySeat)submitPick({op:'ready',k:b.dataset.readySeat,to:b.dataset.value!=='true'});
  if(b.dataset.outfit)showLooks(b.dataset.outfit);
  if(b.dataset.side)openTeam(b.dataset.side)
 };
@@ -1364,7 +1414,7 @@ function dress(b,p,ti){
 const closet=$('closet');
 let fitting=null;
 function currentFigure(k){
- if(started){const p=players.find(q=>q.color===k);return p&&getFigure(p)}
+ if(started)return;
  if(mode==='local')return localLook(k);
  const s=lastL?.seats.find(q=>q.color===k);
  return s&&getFigure(s,k)
@@ -1375,7 +1425,8 @@ function mySeat(){
  return myColor
 }
 function availableLooks(){
- if(mode==='local')return started?players.map(p=>p.color):seatColors(cfg.players);
+ if(started)return [];
+ if(mode==='local')return seatColors(cfg.players);
  const k=mySeat(),list=k?[k]:[];
  if(mode==='host'&&!started)for(const q of liveKeys())if(seats[q].kind==='open')list.push(q);
  return list
@@ -1390,7 +1441,7 @@ function showLooks(k){
  $('fitDot').style.background=HEX[k];
  $('fitName').textContent=cols.length===1?NAME[k]+' pawns':'Pawns for';
  $('fitChoices').innerHTML=figures.map(v=>'<button type="button" data-choice="'+v+'" aria-pressed="'+(s===v)+'"><span class="figureArt">'+portrait(v,k)+'</span><span>'+titleFor(v)+'</span>'+(v==='classic'?'':'<span class="miniPiece">'+piece(v,k)+'</span>')+'</button>').join('');
- $('fitNote').textContent=!started?'Select a colour, then a pawn. Changes apply immediately.':mode==='local'?'Choose a style for each colour. All pawns move the same way.':'Everyone at the table will see your pawns.';
+ $('fitNote').textContent='Colour and pawn style lock when the game starts.';
  if(!closet.open)closet.showModal()
 }
 function checkLooks(){
@@ -1399,7 +1450,7 @@ function checkLooks(){
  $('endBtn').hidden=!allowed;
  if((!allowed||endingRound!==gameId)&&$('endDialog').open)$('endDialog').close();
  if(closet.open&&fitting&&(fitting.started!==started||fitting.gameId!==gameId||!availableLooks().includes(fitting.k)))closet.close();
- $('pawnBtn').hidden=!started||!availableLooks().length;
+
 }
 function lobbyLook(L,me){
  const s=L.seats.find(p=>p.color===me);
@@ -1412,26 +1463,26 @@ function lobbyLook(L,me){
  }
 }
 function requestLook(k,skin){
+ if(started||!validFigure(skin))return;
  if(F4())return sendCommand({do:'pawn',skin,color:k});
  if(mode==='guest')return send(hostConn,{t:'pawn',skin,color:k});
- const p=started?players.find(q=>q.color===k):seats[k];
- if(p){p.skin=skin;started?render():lobbyUpdate()}
+ const p=seats[k];
+ if(p){p.skin=skin;p.ready=false;lobbyUpdate()}
 }
 function chooseLook(s){
- if(!validFigure(s)||!fitting)return;
+ if(started||!validFigure(s)||!fitting)return;
  const {k}=fitting;checkLooks();if(!closet.open)return;
  closet.close();
  if(mode==='local'){
   localLooks[k]=s;saveLook(k,s);
-  if(started){const p=players.find(q=>q.color===k);p.skin=s;render()}
-  else drawLocalPiece(k)
+  drawLocalPiece(k)
  }else if(!started&&k!==mySeat())submitPick({op:'figure',k,to:s});else{saveLook('mine',s);requestLook(k,s)}
 }
 function drawLocalPiece(k){renderSeats()}
 $('closeCloset').onclick=()=>closet.close();
 $('fitSeat').onchange=e=>showLooks(e.target.value);
 $('fitChoices').onclick=e=>chooseLook(e.target.closest('[data-choice]')?.dataset.choice);
-$('pawnBtn').onclick=()=>showLooks(mode==='local'?players[cur]?.color:mySeat());
+
 function captureEffect(color,pos){
  if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const p=players[cur],s=getFigure(p);
@@ -1840,39 +1891,54 @@ function vacantColor(){
  return ALLC.find(c=>G.cols.includes(c)&&available(c))||ALLC.find(available)
 }
 function neededArms(){
- const keep=new Set(players.map(p=>p.color));
- for(const p of players)for(const t of p.tokens){
-  if(t>=0&&t<=G.LAST&&G.start[p.color]!=null)keep.add(G.cols[Math.floor(absPos(p.color,t)/13)])
- }
+ const occupied=new Set(players.map(p=>p.color));
  const cols=G.cols.slice();
- for(const c of keep)if(!cols.includes(c)){
-  const i=cols.findIndex(k=>ARMORDER.indexOf(k)>ARMORDER.indexOf(c));
-  cols.splice(i<0?cols.length:i,0,c)
+ // Never shuffle surviving arms. Fill empty quadrants on the classic board first.
+ for(const c of occupied)if(!cols.includes(c)){
+   const free=cols.findIndex(k=>!occupied.has(k));
+   if(free>=0&&cols.length===4)cols[free]=c;
+   else{
+     const i=cols.findIndex(k=>ARMORDER.indexOf(k)>ARMORDER.indexOf(c));
+     cols.splice(i<0?cols.length:i,0,c)
+   }
  }
- for(const c of [...cols])if(cols.length>4&&!keep.has(c))cols.splice(cols.indexOf(c),1);
+ for(const c of [...cols])if(cols.length>4&&!occupied.has(c))cols.splice(cols.indexOf(c),1);
  return cols
 }
 function remap(t,o,n,k){
  if(t<0)return t;
- if(t>o.LAST)return n.LAST+t-o.LAST;
- if(o.start[k]==null||n.start[k]==null)return Math.min(t,n.LAST);
- const at=(o.start[k]+t)%o.L,arm=o.cols[Math.floor(at/13)];
- if(n.arm[arm]==null)throw Error('Occupied track section');
- return (13*n.arm[arm]+at%13-n.start[k]+n.L)%n.L
+ if(t>o.LAST)return n.LAST+(t-o.LAST);
+ // A newly restored seat can have no old arm. Its stored value is relative to start.
+ if(o.start[k]==null)return Math.min(t,n.LAST);
+ const at=(o.start[k]+t)%o.L,idx=Math.floor(at/13),slot=at%13;
+ let target=o.cols[idx];
+ if(n.arm[target]==null){
+   // Use the previous board's direction of travel, including wraparound.
+   for(let d=1;d<o.N;d++){
+     const candidate=o.cols[(idx+d)%o.N];
+     if(n.arm[candidate]!=null){target=candidate;break}
+   }
+   // Slots past the home turn would put this pawn back at the start.
+   // Stop on its last track square. Entry to the lane still costs a roll.
+   if(target===k&&slot>(n.start[k]+n.LAST)%13)return n.LAST;
+ }
+ return (13*n.arm[target]+slot-n.start[k]+n.L)%n.L
 }
 function reshape(){
  const o=G,cc=players[cur]?.color,layout=neededArms();
  const next=buildGeo(players.map(p=>p.color),layout);
  const mapped=players.map(p=>p.tokens.map(t=>remap(t,o,next,p.color)));
  G=next;players.forEach((p,i)=>p.tokens=mapped[i]);
- players.sort((a,b)=>G.arm[a.color]-G.arm[b.color]);
+ // Keep the roster anchored to its first remaining player during repeated edits.
+ const first=G.arm[players[0].color],order=p=>(G.arm[p.color]-first+G.N)%G.N;
+ players.sort((a,b)=>order(a)-order(b));
  cur=players.findIndex(p=>p.color===cc);if(cur<0)cur=0;
  if(tEnd&&tPhase===phase)tCur=cur;
  if(cfg.teams&&players.some(p=>p.team==null))autoTeams();
  if(phase==='move')fixSel();
  if(F4())syncLocal();
  drawBoard();buildTokens();render();
- if(o.N>players.length&&G.N>Math.max(4,players.length))notifyUI('The spare track stays until the last pawn clears it.');
+
 }
 function clearSpareTrack(){
  if(G.N>Math.max(4,players.length)&&neededArms().length<G.N)reshape()
@@ -1905,7 +1971,7 @@ function removePlayer(i){
   reshape();
   if(wasCur&&players[cur].ai)queueAI(325);
 }
-$('players').addEventListener('click',e=>{const t=e.target.closest('[data-team]');if(t){cycleTeam(Number(t.dataset.team));return;}const b=e.target.closest('[data-rm]');if(b)removePlayer(Number(b.dataset.rm));});
+$('players').addEventListener('click',e=>{const t=e.target.closest('[data-team]');if(t){cycleTeam(Number(t.dataset.team));return;}const b=e.target.closest('[data-rm]');if(b)removePlayer(players.findIndex(p=>p.color===b.dataset.rm));});
 $('teamRow').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b&&!b.disabled)setTeams(Number(b.dataset.tm));});
 $('addCpu').addEventListener('click',()=>{if(canEdit()){addPlayer(true);}});
 $('addHum').addEventListener('click',()=>{if(canEdit()){addPlayer(false);}});
@@ -2150,9 +2216,10 @@ function onGuestMsg(id,m){
     send(g.conn,{t:'welcome',color:c,code:roomCode});lobbyUpdate();return;
   }
   if(m.t==='setup'&&!started&&g.color&&seats[g.color]?.owner===id)return changePick(m,g.color,false);
-  if(m.t==='pawn'&&validFigure(m.skin)&&g.color&&g.color===m.color){
-    const q=started?players.find(p=>p.owner===id&&!p.ai):seats[g.color];
-    if(q&&q.owner===id&&q.skin!==m.skin){q.skin=m.skin;started?render():lobbyUpdate()}
+  if(m.t==='pawn'){
+    if(started||!validFigure(m.skin)||!g.color||g.color!==m.color)return;
+    const q=seats[g.color];
+    if(q&&q.owner===id&&q.skin!==m.skin){q.skin=m.skin;q.ready=false;lobbyUpdate()}
     return
   }
   if(m.t==='spec'&&F4()&&!started){
@@ -2198,7 +2265,7 @@ function lobbyUpdate(){
   if(F4())return lobbyF();
   prepareSeats();
   if(seats.red&&!validFigure(seats.red.skin))seats.red.skin=storedLook()||defaultFigure('red');
-  const L={t:'lobby',code:roomCode,cfg,seats:Object.keys(seats).map(k=>({color:k,skin:seats[k].skin,kind:seats[k].kind,name:seats[k].name||'',pid:seats[k].pid||'',fill:seats[k].fill||'off'}))};
+  const L={t:'lobby',code:roomCode,cfg,seats:Object.keys(seats).map(k=>({color:k,skin:seats[k].skin,ready:!!seats[k].ready,kind:seats[k].kind,name:seats[k].name||'',pid:seats[k].pid||'',fill:seats[k].fill||'off'}))};
   renderLobby(L);broadcast(L);
 }
 function startOnline(){
@@ -2273,13 +2340,13 @@ function applyState(s){
   if(mode==='guest'&&!F4()&&s.round&&gameId!==s.round){gid++;resetActivity();started=false;gameId=s.round;show('win',false)}
   const sig=s.players.map(p=>p.color+p.tokens.length).join(),fresh=!started||s.arms&&s.arms.join()!==G.cols.join()||sig!==players.map(p=>p.color+p.tokens.length).join();
   takeCfg(s.cfg);tEnd=s.tl?Date.now()+s.tl:0;
-  const prevCur=cur;
+  const prevSeat=players[cur]?.color;
   players=s.players;cur=s.cur;dice=s.dice||[1];used=s.used||dice.map(()=>true);phase=s.phase;logs=s.logs||[];
-  if(prevCur!==cur)sel=0;
-  fixSel();
+  if(prevSeat!==players[cur]?.color)sel=0;
   const hadWinner=!!winner;winner=s.winner||null;
   if(fresh){started=true;['menu','setup','lobby'].forEach(id=>show(id,false));G=buildGeo(players.map(p=>p.color),validArms(s.arms,players)?s.arms:null);drawBoard();$('rules').textContent=rulesText(cfg);buildTokens();}
   $('rules').textContent=rulesText(cfg);
+  fixSel();
   if(hadWinner&&!winner)show('win',false);
   if(phase==='rolling'&&mode==='guest'){if(!spinT){randFaces();spinT=setInterval(randFaces,55);}}
   else if(spinT){clearInterval(spinT);spinT=null;landNext=true;}
@@ -2292,21 +2359,25 @@ function renderLobby(L){
   const host=mode==='host',me=F4()?myColor:host?'red':myColor;
   if(!host){takeCfg(L.cfg);if(!F4())seats=Object.fromEntries(L.seats.map(q=>[q.color,q]))}
   const n=L.seats.filter(isActive).length;
+  const people=L.seats.filter(q=>q.kind!=='open'),readyCount=people.filter(q=>q.ready).length;
   $('nCount').value=String(L.cfg?L.cfg.players:cfg.players);$('nCount').disabled=!host;
   const seatHTML=L.seats.map(s=>{
     let who;
     if(s.kind==='open')who=host?`<select id="f-${s.color}" aria-label="${NAME[s.color]} seat"><option value="off">Open seat</option><option value="ai">Computer</option></select>`:(s.fill==='ai'?'Computer':'Open seat');
     else{const sf=(s.kind==='host'?' · host':'')+(s.color===me?' (you)':'');who=F4()&&s.pid?pfSlot('avatar',s.pid)+pfSlot('name',s.pid)+`<span class="sfx">${sf}</span>`:esc(s.name)+sf;}
     const k=s.color,edit=k===me||host&&s.kind==='open'&&s.fill==='ai';
-    return '<div class="seat lineup">'+outfit(k,getFigure(s),edit,k===me)+'<span class="who">'+who+'</span>'+(isActive(s)?teamTag(k,edit,n):'')+'</div>';
+    const status=s.kind==='open'?'':k===me?
+      '<button id="readyBtn" class="seatReady" type="button" data-ready-seat="'+k+'" data-value="'+!!s.ready+'" aria-pressed="'+!!s.ready+'" title="'+(s.ready?'Mark yourself as not ready':'Let everyone know you’re ready')+'">'+(s.ready?'✓ Ready':'Ready')+'</button>':
+      s.ready?'<span class="readyMark" aria-label="Ready" title="Ready">✓</span>':'';
+    return '<div class="seat lineup">'+outfit(k,getFigure(s),edit,k===me)+'<span class="who">'+who+'</span>'+status+(isActive(s)?teamTag(k,edit,n):'')+'</div>';
   }).join('');
   const seatsNew=$('seatList')._h!==seatHTML;
   if(seatsNew){$('seatList').innerHTML=seatHTML;$('seatList')._h=seatHTML;mountProfiles($('seatList'));}
   if(host&&seatsNew)L.seats.filter(s=>s.kind==='open').forEach(s=>{const el=$('f-'+s.color);el.value=s.fill;el.addEventListener('change',()=>{seats[s.color].fill=el.value;lobbyUpdate();});});
-  if(F4())refreshTools();const open=$('nDet').open;fillSettings('n',cfg,host,()=>lobbyUpdate());$('nDet').open=open;
+  if(F4())refreshTools();const open=$('nDet').open;fillSettings('n',cfg,host,()=>{for(const q of Object.values(seats))q.ready=false;lobbyUpdate()});$('nDet').open=open;
   const short=n<required();
   $('startOnline').hidden=!host;$('startOnline').disabled=n<2||short;
-  $('lobbyNote').textContent=short?'Teams of '+cfg.teams+' need at least '+required()+' players. Add players or change Teams in Advanced settings.':host?(n<2?'Waiting for a friend to join. You can also make a seat a computer player.':`${n} players ready. Start when everyone is in.`):(F4()&&!myColor?'You are spectating. Tap “Join as player” to take a seat if one is free.':'Waiting for the host to start…');
+  $('lobbyNote').textContent=short?'Teams of '+cfg.teams+' need at least '+required()+' players. Add players or change Teams in Advanced settings.':host?(n<2?'Waiting for a friend to join. You can also make a seat a computer player.':readyCount+' of '+people.length+' ready. You can start at any time.'):(F4()&&!myColor?'You are spectating. Tap “Join as player” to take a seat if one is free.':readyCount+' of '+people.length+' ready. Waiting for the host to start…');
   lastL=L;checkLooks();lobbyLook(L,me);refreshPickers();
   if(F4()){
     const seated=new Set(L.seats.filter(s=>s.pid).map(s=>s.pid)),meId=F4T.me&&F4T.me.id;
@@ -2498,7 +2569,7 @@ function reconcileLobby(){
  if(tryResume())return;
  const ids=roomIds();
  for(const [k,s] of Object.entries(seats)){
-   if(s.pid)seats[k]=ids.includes(s.pid)?seatFor(s.pid,k):openSeat()
+   if(s.pid)seats[k]=ids.includes(s.pid)?{...seatFor(s.pid,k),ready:!!s.ready}:openSeat()
  }
  audience=audience.filter(id=>ids.includes(id));
  for(const id of ids){
@@ -2525,17 +2596,8 @@ function command(id,m){
    return
  }
  if(a.do==='pawn'){
-   if(!person||!validFigure(a.skin)||(started?person.color!==a.color:seats[a.color]!==person))return;
-   if(person.skin===a.skin)return;
-   person.skin=a.skin;
-   if(!started)return lobbyF();
-   // Cosmetic events must not invalidate a concurrent move or roll.
-   for(const t of tokEls)if(players[t.pi]===person)dress(t.el,person,t.ti);
-   const row=latest?.players.find(p=>p.pid===id);
-   if(row)row.skin=a.skin;
-   if(latest)checkpoint(latest);
-   multicast({type:'figure',term,gameId,color:person.color,skin:a.skin,pid:id});
-   return
+   if(started||!person||seats[a.color]!==person||!validFigure(a.skin)||person.skin===a.skin)return;
+   person.skin=a.skin;person.ready=false;return lobbyF()
  }
  if(started&&!stable()&&phase!=='over'&&['give','host','takebot','add'].includes(a.do)){
    if(queuedChanges.has(id))return;
@@ -2675,13 +2737,6 @@ function connectTable(){
     if(p&&row){p.key=row.key=m.key;checkpoint(latest)}return
    }
   }
-  if(m.type==='figure'&&id===lead&&mode==='guest'&&started&&m.gameId===gameId&&m.term===term&&validFigure(m.skin)){
-    const p=chair(m.pid);if(!p||p.color!==m.color)return;
-    p.skin=m.skin;const row=latest?.players.find(q=>q.pid===p.pid);
-    if(row)row.skin=m.skin;
-    for(const t of tokEls)if(players[t.pi]===p)dress(t.el,p,t.ti);
-    if(latest)checkpoint(latest);return
-  }
   if(id!==lead||mode!=='guest'||!validState(m.s))return;
   const s=m.s;
   if(m.type==='pass'&&s.term===term+1&&roomIds().includes(s.lead)&&s.v>serial)return adopt(s);
@@ -2737,7 +2792,7 @@ function refreshTools(){
  const key=JSON.stringify([toolsView,started,lead,ids,storageOK,cfg.colours,activePeople().map(p=>[p.pid,p.color,!!p.place]),players.map(p=>[p.color,p.ai,!!p.place]),pendingChoice]);
  if(toolsKey===key)return;toolsKey=key;
  const person=(id,buttons,role)=>`<div class="member">${whoHTML(id)}<small>${role||''}</small><div class="actions">${buttons}</div></div>`;
- let h='',title='Table members';
+ let h='',title='Manage room';
  if(toolsView==='recover'&&restoreGame){
   title='Resume game';
   const s=restoreGame.saved;
@@ -2808,7 +2863,7 @@ function polish(){
  $('turnLabel').textContent=phase==='over'?'Final result':isMine(p)?'Your turn':'Current turn';
  $('playersCount').textContent=players.length;
  $('roomTag').textContent=F4()?(mode==='host'?'Game host':myColor?'Playing':'Spectating'):(mode==='local'?'On this device':'Room '+roomCode);
- $('manage').querySelector('span').textContent=F4()?'Table · '+roomIds().length:'Table';
+ $('roomCount').textContent=F4()?String(roomIds().length):'';
  document.documentElement.style.setProperty('--active',HEX[p.color]);
  document.body.classList.toggle('many',players.length>4);
  if(F4())refreshTools()
