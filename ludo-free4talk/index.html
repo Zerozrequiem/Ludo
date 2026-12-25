@@ -109,7 +109,7 @@ h1 b:nth-child(1){color:var(--blue)}h1 b:nth-child(2){color:var(--yellow)}h1 b:n
 .room b{color:var(--ink);letter-spacing:2px}
 </style>
 <p id="notice" role="status" hidden></p><p class="net" id="net" hidden></p>
-<header><span class="brand"><span class="logo"><h1>Ludo</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn f4only" id="manage" title="Manage room" aria-label="Manage room"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Manage room</span><small id="roomCount"></small></button><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button><button id="endBtn" class="btn" hidden>End game</button></nav></header>
+<header><span class="brand"><span class="logo"><h1>Ludo</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn" id="manage" title="Manage room" aria-label="Manage room"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Manage room</span><small id="roomCount"></small></button><button class="btn square" id="settingsBtn" title="Settings" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button class="btn square" id="helpBtn" title="How to play" aria-label="How to play"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.3Q12 12.2 12 13.4M12 16.5v.15"/></svg></button></nav></header>
 
 <style>
 main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;padding:0 14px 30px;width:100%;max-width:1100px}
@@ -172,9 +172,8 @@ main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:fle
       <div class="cd tray" id="tray" hidden></div><div id="quick" hidden></div>
       <p class="hint" id="hint"></p><p class="hint" id="previewNote" role="status" hidden></p>
     </div>
-    <div class="card"><div class="topline"><h3>Players</h3><span id="playersCount"></span></div><div id="players"></div><div class="teamrow" id="teamRow" hidden><span>Teams</span><button class="btn" data-tm="0">Off</button><button class="btn" data-tm="2">Of 2</button><button class="btn" data-tm="3">Of 3</button></div><div class="addrow" id="addRow" hidden><button class="btn" id="addCpu">+ Computer</button><button class="btn" id="addHum">+ Person</button></div><p class="small" id="addNote" hidden>Friends can join any time with your room link.</p></div>
-    <div class="card"><h3>Recent moves</h3><ul class="log" id="log"></ul></div>
-    <details class="how"><summary>How to play</summary><p class="small" id="rules"></p></details>
+    <div class="card"><div class="topline"><h3>Players</h3><span id="playersCount"></span></div><div id="players"></div><div class="teamrow" id="teamRow" hidden><span>Teams</span><button class="btn" data-tm="0">Off</button><button class="btn" data-tm="2">Of 2</button><button class="btn" data-tm="3">Of 3</button></div></div>
+    <details id="history"><summary>Move history</summary><ul class="log" id="log"></ul></details>
   </div>
 </main>
 
@@ -906,6 +905,136 @@ html{overflow-x:clip}
  .f4t body.nopanel nav #manage.btn .ico{display:none}
  .f4t body.nopanel .credit,.f4t body.nopanel .room{display:none}
 }
+</style><style>/* A single quiet rail. Only the roster and expanded history need to scroll. */
+.side{gap:0;scrollbar-gutter:auto;isolation:isolate;position:relative}
+.side .card,#history{background:linear-gradient(110deg,#211f1bef,#161512ed);box-shadow:none;border-radius:0;border:1px solid #deca9b45}
+.side .card:first-child{border-radius:13px 13px 0 0;background:linear-gradient(110deg,#2c2820f7,#1b1915f5)}
+.side .card:nth-child(2){border-block:0;padding-block:13px}
+#players{grid-auto-rows:55px;margin-top:7px}
+#players .pl{position:relative;padding-right:22px}
+#players .pl .nmrow{font-size:15px}
+#players .pl .sub{font-size:12px}
+#players .pl .sfx{font-size:11px}
+#players .pl iframe{pointer-events:none}
+.statsTap{position:absolute;z-index:1;inset:0;width:100%;border:0;background:none;border-radius:6px;cursor:pointer;color:#cfbf9e}
+.statsTap:after{content:"";position:absolute;right:7px;top:calc(50% - 4px);width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.statsTap:hover{background:#ffefc60a}
+.statsTap:focus-visible,.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#history{flex:none;border-radius:0 0 13px 13px;padding:0 13px}
+#history summary{padding:13px 0;cursor:pointer;font:600 13px DM,sans-serif;display:flex;align-items:center;justify-content:space-between}
+#history summary::-webkit-details-marker{display:none}
+#history summary:after{content:"";width:7px;height:7px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:4px}
+#history[open] summary:after{transform:rotate(225deg)}
+#history #log{margin:0 0 12px;max-height:144px;overflow:auto;display:block}
+#history #log li{margin:5px 0}
+@media(min-width:961px),(min-width:520px) and (min-aspect-ratio:6/5){
+ #players{max-height:clamp(165px,calc(var(--size) - 292px),450px)}
+ .side:has(#history[open]) #players{max-height:clamp(165px,calc(var(--size) - 445px),450px)}
+}
+@media(min-width:1050px) and (min-height:490px) and (min-aspect-ratio:2/1){
+ #players{max-height:clamp(165px,calc(var(--size) - 248px),450px)}
+ .side:has(#history[open]) #players{max-height:clamp(165px,calc(var(--size) - 400px),450px)}
+}
+@media(max-width:519px),(max-width:960px) and (max-aspect-ratio:1.1999/1){
+ #players{grid-auto-rows:49px}
+ .side .card:nth-child(2){padding-block:9px}
+}
+@media(min-width:520px) and (max-width:780px) and (min-aspect-ratio:6/5){
+ #players .pl .sub,#players .pl .sfx{font-size:10px}
+ #players .pl .nmrow{font-size:13px}
+}
+#tools,#preferences,#playerInfo,#ruleBook{width:min(94vw,500px);max-height:92dvh;padding:clamp(15px,3vw,23px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d3b98860 transparent}
+#tools h2,#preferences h2,#playerInfo h2,#ruleBook h2{font:400 26px/1.1 Georgia,serif;letter-spacing:-.025em;margin:0}
+#preferences,#playerInfo{max-width:360px}
+.closeIcon{min-height:34px;font:22px Georgia;padding:0;width:34px}
+#preferences>.btn{display:flex;width:100%;padding:0 13px;gap:12px;justify-content:flex-start;height:46px;margin-top:10px}
+#preferences .btn span{display:block}
+#preferences .btn[aria-pressed]:before{content:"";margin-left:auto;order:3;width:27px;height:15px;border-radius:15px;background:radial-gradient(circle at 7.5px,#eee6d9 5px,transparent 5.5px),#70695b}
+#preferences .btn[aria-pressed=true]:before{background:radial-gradient(circle at 19.5px,#2e271e 5px,transparent 5.5px),var(--gold)}
+#preferences #sndBtn:after{display:none}
+#rules{line-height:1.65;margin:16px 0 2px;color:#d5cebe}
+#statWho{margin:17px 0 0}
+#statNumbers{margin:12px 0 0}
+#statNumbers div{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border)}
+#statNumbers dt{font-size:14px;color:var(--mute)}
+#statNumbers dd{margin:0;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:3px;background:#09080666;padding:4px;border-radius:10px;border:1px solid #f0ddb122;margin:16px 0}
+.tabs button{flex:1;border:0;color:#cfc7b6;border-radius:6px;font:600 13px DM,system-ui;background:none;cursor:pointer;padding:8px 4px;min-height:35px}
+.tabs button[aria-pressed=true]{color:#241c12;background:var(--gold)}
+.tabs button:hover:not([aria-pressed=true]){background:#ffffff09;color:white}
+#roomActions{display:flex;align-items:stretch;justify-content:space-between;gap:8px;margin-top:12px;padding-top:13px;border-top:1px solid var(--border);flex-wrap:wrap}
+#roomActions #addRow{margin:0;flex:1}
+#roomActions #addNote{order:3;flex-basis:100%}
+#roomActions .btn{font:600 13px DM;min-height:38px;padding:6px 12px}
+#tools .member{padding:10px 0}
+#tools .removeSeat{color:#f5b9a4;background:#ac5b3811;border-color:#bc735638}
+#tools .member small{color:#d6c7af}
+#tools .member .btn{color:#ecdfc7}
+#roomStatus{font-size:12px;color:var(--mute)}
+#tools .actions{gap:5px;flex-wrap:wrap}
+#tools .actions .btn{font-size:12px}
+#tools .identity{min-width:100px}
+#tools .identity .pf-name{width:85px}
+#win .modal{width:min(534px,100%)}
+#awards,#scores,#roomScores{text-align:left}
+#awards,#scores{margin-bottom:16px}
+.scorePlayer,.scoreName,.scoreFace,.scoreLabel,.bookHead,.awardTitle,.prize{display:flex;align-items:center}
+.scorePlayer,.scoreName{gap:8px;min-width:0;flex:1}
+.scorePlayer>b{width:16px;flex:none;font-size:13px;color:var(--mute);text-align:center;font-weight:500}
+.scoreFace{width:29px;height:29px;justify-content:center;overflow:hidden;flex:none;border-radius:50%;border:1px solid color-mix(in srgb,var(--paint) 70%,white);background:color-mix(in srgb,var(--paint) 25%,#141410)}
+.scoreFace svg{width:63%;height:63%;color:#f2e9d9}
+.scoreFace>i{width:11px;height:11px;border:1px solid #fff4;border-radius:50%;background:var(--paint)}
+.scoreFace .pf-avatar{width:100%;height:100%}
+.scoreLabel{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font:600 14px DM}
+.scoreLabel .pf-name{width:100%;height:24px}
+.bookHead{justify-content:space-between;margin:20px 0 12px;gap:5px}
+.bookHead h3,.emptyBook h3{margin:0}
+.bookHead span{color:var(--mute);font-size:12px}
+.scoreGrid{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.scoreGrid thead th{font-size:11px;color:#cfc3ac;font-weight:500;padding:5px 0 8px}
+.scoreGrid th,.scoreGrid td{text-align:center;padding:9px 0}
+.scoreGrid th:first-child{width:41%;text-align:left}
+.scoreGrid tbody tr{border-top:1px solid #f0dfbb22}
+.scoreGrid .leading{background:linear-gradient(90deg,#d5a84d15,transparent)}
+.scoreGrid .leading b,.scoreGrid .wins{color:var(--gold);font-weight:700}
+.scoreKey,.emptyBook p,#win .modal .scoreKey{font:400 12px/1.5 DM;color:var(--mute);margin:13px 0 3px}
+.emptyBook{text-align:center;padding:30px 10px}
+.prize{padding:12px 0;border-bottom:1px solid #ecdeb926;gap:10px;justify-content:space-between}
+.awardTitle{gap:10px;flex:1}
+.awardTitle svg{height:23px;width:23px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.awardTitle strong{font:400 18px/1.15 Georgia,serif;color:#f7e4be}
+.awardTitle small{display:block;font:400 12px/1.4 DM;color:#c6bcaa;margin-top:4px}
+.recipients{width:40%;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+@media(max-width:490px){
+ #win{padding:7px}
+ #win .modal{padding:15px 12px}
+ #tools{width:calc(100vw - 14px);max-width:calc(100vw - 14px);padding:14px 10px}
+ .tabs button{font-size:12px}
+ .scoreGrid thead th{font-size:10px}
+ .scoreGrid tbody{font-size:12px}
+ .scoreGrid th:first-child{width:39%}
+ .scorePlayer,.scoreName{gap:4px}
+ .scoreFace{width:23px;height:23px}
+ .scorePlayer>b{font-size:11px;width:11px}
+ .scoreLabel{font-size:12px}
+ .awardTitle{gap:6px}
+ .awardTitle strong{font-size:16px}
+ .awardTitle small{font-size:11px}
+ .awardTitle svg{width:19px;height:19px}
+ .prize{gap:5px}
+ .member .actions{flex-basis:auto}
+}
+@media(max-width:355px){
+ .tabs button{font-size:11px}
+ .scoreGrid thead th{font-size:9px}
+ .scoreGrid th:first-child{width:36%}
+ .scoreGrid .scoreFace{display:none}
+ .scoreGrid th,.scoreGrid td{padding-block:7px}
+}
+#history{margin:0}
+@media (min-width:841px) and (hover:hover) and (pointer:fine){
+ .side .card:first-child:has(#rollNow[hidden]) :is(#hint,#previewNote){grid-row:3/5;max-height:68px;align-self:center}
+}
 </style><div id="pawnLens" aria-hidden="true" hidden></div>
 <div class="ov" id="menu">
   <div class="modal">
@@ -957,7 +1086,7 @@ html{overflow-x:clip}
 <div class="topline"><h2 id="figureTitle">Choose your pawn</h2><button id="closeCloset" class="btn" aria-label="Close">×</button></div>
 <div id="fitOwner"><span id="fitDot" class="dot"></span><span id="fitName"></span><select id="fitSeat" aria-label="Choose a seat"></select></div>
 <div id="swatches" hidden></div><div id="fitChoices"></div><p id="fitNote"></p></dialog>
-<dialog id="tools" aria-labelledby="toolsTitle"><div class="topline"><h2 id="toolsTitle">Manage room</h2><button class="btn" id="closeTools" aria-label="Close">×</button></div><div id="toolBody"></div></dialog>
+<dialog id="preferences" aria-labelledby="preferences-title"><div class="topline"><h2 id="preferences-title">Settings</h2><button class="btn closeIcon" id="close-preferences" aria-label="Close">×</button></div><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button></dialog><dialog id="ruleBook" aria-labelledby="ruleBook-title"><div class="topline"><h2 id="ruleBook-title">How to play</h2><button class="btn closeIcon" id="close-ruleBook" aria-label="Close">×</button></div><p id="rules"></p></dialog><dialog id="playerInfo" aria-labelledby="playerInfo-title"><div class="topline"><h2 id="playerInfo-title">Player stats</h2><button class="btn closeIcon" id="close-playerInfo" aria-label="Close">×</button></div><div id="statWho"></div><dl id="statNumbers"></dl></dialog><dialog id="tools" aria-labelledby="toolsTitle"><div class="topline"><h2 id="toolsTitle">Manage room</h2><button class="btn" id="closeTools" aria-label="Close">×</button></div><div class="tabs" id="roomTabs"><button id="roomPeople">Players</button><button id="roomRanks">Leaderboard</button></div><div id="roomScores" hidden></div><div id="toolBody"></div><div id="roomActions" hidden><div class="addrow" id="addRow" hidden><button class="btn" id="addCpu">+ Computer</button><button class="btn" id="addHum">+ Person</button></div><p class="small" id="addNote" hidden>Friends can join any time with your room link.</p><button id="endBtn" class="btn" hidden>End game</button></div></dialog>
 <div class="ov" id="win" hidden>
   <div class="modal" style="text-align:center">
 <div id="glints" aria-hidden="true"></div>
@@ -967,9 +1096,9 @@ html{overflow-x:clip}
 <use href="#leaf"/><use href="#leaf" transform="translate(210 0) scale(-1 1)"/>
 <g fill="url(#cupGold)"><path d="M74 30 91 43 105 20 119 43 136 30 128 59Q105 55 82 59Z"/><path d="M82 63Q105 59 128 63V69Q105 65 82 69Z"/><circle cx="74" cy="27" r="3.6"/><circle cx="136" cy="27" r="3.6"/><path d="M105 4 110 12 105 18 100 12ZM17 48l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM193 48l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g><path d="M105 35 111 44 105 53 99 44Z" fill="var(--champ)" stroke="#ffeeba" stroke-width="2"/>
 </svg></div>
-<div class="eyebrow">Final standings</div><h2 id="winTxt">Victory</h2>
+<div class="eyebrow">Game complete</div><h2 id="winTxt">Victory</h2>
 
-    <div id="standings"></div><p id="winNote">All tokens made it home.</p>
+    <div class="tabs" id="resultsNav"><button id="tab-standings">Standings</button><button id="tab-awards">Awards</button><button id="tab-scores">Leaderboard</button></div><div id="standings"></div><div id="awards" hidden></div><div id="scores" hidden></div><p id="winNote">All tokens made it home.</p>
     <div class="row" style="justify-content:center"><button class="btn" id="winMenu">Menu</button><button class="btn f4only" id="toTable" hidden>Back to table</button><button class="btn primary" id="againBtn">Play again</button></div>
   </div>
 </div>
@@ -1054,6 +1183,145 @@ function turnF4(p,yours){
   el.querySelector('.sfx').textContent=NAME[p.color];
 }
 const rosterRows=new Map();
+// A session travels with the room. Results are booked once, when the match ends.
+// Use the participant ID across colour changes. Never copy Free4Talk profile text or pictures.
+function emptySession(){return {games:0,rows:[]}}
+let session=emptySession();
+function importSession(s){
+ if(s?.session&&Array.isArray(s.session.rows))session=copyState(s.session);
+}
+function playerKey(p){
+ if(F4()&&(p.pid||p.returnId))return 'f:'+String(p.pid||p.returnId);
+ if(p.ai)return 'b:'+p.color;
+ if(mode==='local')return 'l:'+p.color;
+ return p.owner==='local'?'h:host':'r:'+(p.cid||p.owner||p.color)
+}
+function reconnectScores(oldID,id,book=session){
+ if(!oldID||!id||id===oldID||!book)return;
+ const row=book.rows.find(r=>r.key==='f:'+oldID);
+ if(row&&!book.rows.some(r=>r.key==='f:'+id))row.key='f:'+id
+}
+function bookResult(){
+ if(mode==='guest'||!started||!winner||winner.counted||phase!=='over')return;
+ winner.counted=true;
+ session.games++;
+ for(const p of players){
+   const key=playerKey(p);
+   let r=session.rows.find(q=>q.key===key);
+   if(!r){r={key,g:0,w:0,c:0,l:0,s:0};session.rows.push(r)}
+   const won=winner.team!=null?p.team===winner.team:p.color===winner.color;
+   r.g++;r.c+=p.caps||0;r.l+=p.lost||0;r.s=won?r.s+1:0;if(won)r.w++;
+   r.paint=cfg.colours?.[p.color]||p.color;
+   if(!F4()&&mode!=='local'&&!p.ai)r.label=p.name
+ }
+}
+function personHTML(r){
+ const ink=palette[r.paint]||palette.red,bot=r.key.startsWith('b:');
+ const id=F4()&&r.key.startsWith('f:')&&roomIds().find(x=>'f:'+x===r.key);
+ const face=id?pfSlot('avatar',id):bot?ROBOT:'<i></i>';
+ const label=id?pfSlot('name',id):esc(r.label||ink[0])+(bot?' · Bot':r.key.startsWith('f:')?' · Away':'');
+ return '<span class="scoreName" style="--paint:'+ink[1]+'"><span class="scoreFace">'+face+'</span><span class="scoreLabel">'+label+'</span></span>'
+}
+function leaderHTML(){
+ if(!session.games)return '<div class="emptyBook"><h3>Session leaderboard</h3><p>Finish a game to see the first results.</p></div>';
+ const rank=[...session.rows].sort((a,b)=>b.w-a.w||b.c-a.c||a.l-b.l);
+ let place=0,last='';
+ const rows=rank.map((r,i)=>{
+   const sig=[r.w,r.c,r.l].join('/');
+   if(last!==sig){last=sig;place=i+1}
+   return '<tr class="'+(place===1?'leading':'')+'"><th scope="row"><span class="scorePlayer"><b>'+place+'</b>'+personHTML(r)+'</span></th><td>'+r.g+'</td><td class="wins">'+r.w+'</td><td>'+r.c+'</td><td>'+r.l+'</td><td>'+r.s+'</td></tr>'
+ }).join('');
+ return '<div class="bookHead"><h3>Session leaderboard</h3><span>'+session.games+(session.games===1?' game':' games')+'</span></div><table class="scoreGrid"><thead><tr><th>Player</th><th>Played</th><th>Wins</th><th title="Pawns captured">Taken</th><th title="Times captured">Lost</th><th title="Current win streak">Streak</th></tr></thead><tbody>'+rows+'</tbody></table><p class="scoreKey">Ranked by wins, then captures, then fewest pawns lost. Streak counts consecutive wins in games played.</p>'
+}
+const awardArt={
+ sword:'M5 19 17 7M4 14l6 6M3 21l3-3M10 11l7-7 4-1-1 4-7 7',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6',
+ gem:'M2 9l5-6h10l5 6-10 12ZM2 9h20M7 3l5 18 5-18',
+ flag:'M5 22V3q4-2 8 0t7 0v10q-3 2-7 0t-8 0',
+ moon:'M21 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11Z'
+};
+function awardsHTML(){
+ const cards=[];
+ const card=(icon,title,desc,list)=>{
+   if(!list.length)return;
+   const names=list.map(p=>personHTML({key:playerKey(p),paint:cfg.colours?.[p.color]||p.color,label:!F4()&&!p.ai?p.name:undefined})).join('');
+   cards.push('<div class="prize"><div class="awardTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+awardArt[icon]+'"/></svg><div><strong>'+title+'</strong><small>'+desc+'</small></div></div><div class="recipients">'+names+'</div></div>')
+ };
+ const best=(k,min=false)=>Math[min?'min':'max'](...players.map(p=>p[k]||0));
+ const withValue=(k,v)=>players.filter(p=>(p[k]||0)===v);
+ const top=best('caps'),low=best('lost',true),high=best('lost'),six=best('sixesRolled');
+ if(top)card('sword','The Conqueror',top+(top===1?' capture':' captures'),withValue('caps',top));
+ if(low!==high)card('shield','The Survivor','Fewest pawns lost · '+low,withValue('lost',low));
+ if(six)card('gem','Fortune’s Favourite',six+(six===1?' six rolled':' sixes rolled'),withValue('sixesRolled',six));
+ card('flag','First Blood','First capture',players.filter(p=>p.firstHit));
+ if(high>low)card('moon','The Unfortunate','Most pawns lost · '+high,withValue('lost',high));
+ return cards.join('')||'<p class="scoreKey">No captures or rolled sixes this game.</p>'
+}
+function resultPage(page){
+ for(const name of ['standings','awards','scores']){
+   const on=page===name;show(name,on);
+   $('tab-'+name).setAttribute('aria-pressed',String(on));
+   if(name!=='standings'){
+     const node=$(name);node.innerHTML=on?(name==='scores'?leaderHTML():awardsHTML()):'';
+     if(on)mountProfiles(node)
+   }
+ }
+ $('win').scrollTop=0
+}
+for(const name of ['standings','awards','scores'])$('tab-'+name).onclick=()=>resultPage(name);
+
+let statSeat='';
+function hideExtras(){
+ for(const id of ['preferences','ruleBook','playerInfo'])if($(id).open)$(id).close();
+ statSeat=''
+}
+function updateStats(){
+ if(!statSeat)return;
+ const p=players.find(q=>q.color===statSeat);
+ if(!p||winner||!started){hideExtras();return}
+ const k=p.color,el=$('statWho'),sig=[k,p.pid,p.ai,p.name].join('|');
+ if(el._sig!==sig){
+   el._sig=sig;
+   el.innerHTML=personHTML({key:playerKey(p),paint:cfg.colours?.[k]||k,label:!F4()&&!p.ai?p.name:undefined});
+   mountProfiles(el)
+ }
+ $('statNumbers').innerHTML=[['Home',p.tokens.filter(t=>t===G.FIN).length+' / '+p.tokens.length],['Captures',p.caps||0],['Pawns lost',p.lost||0],['Sixes rolled',p.sixesRolled||0]].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')
+}
+function showStats(k){
+ if(!started||winner||!players.some(p=>p.color===k))return;
+ statSeat=k;updateStats();$('playerInfo').showModal()
+}
+$('playerInfo').addEventListener('close',()=>{statSeat='';$('statWho').innerHTML='';$('statWho')._sig=null});
+$('players').addEventListener('click',e=>{const b=e.target.closest('[data-stats]');if(b)showStats(b.dataset.stats)});
+$('settingsBtn').onclick=()=>$('preferences').showModal();
+$('helpBtn').onclick=()=>$('ruleBook').showModal();
+for(const id of ['preferences','ruleBook','playerInfo'])$('close-'+id).onclick=()=>$(id).close();
+function roomPage(scores){
+ show('toolBody',!scores);show('roomScores',scores);show('roomActions',!scores&&started&&mode!=='guest');
+ $('roomPeople').setAttribute('aria-pressed',String(!scores));$('roomRanks').setAttribute('aria-pressed',String(scores));
+ const out=$('roomScores');out.innerHTML=scores?leaderHTML():'';
+ if(scores)mountProfiles(out);$('tools').scrollTop=0
+}
+$('roomPeople').onclick=()=>roomPage(false);
+$('roomRanks').onclick=()=>roomPage(true);
+function removal(p){
+ if(!p||mode==='guest'||!started||players.length<=2||p.place||mode==='host'&&p.owner==='local')return '';
+ return '<button type="button" class="btn slim removeSeat" data-rm="'+p.color+'" aria-label="Remove '+esc(NAME[p.color])+'" '+(canEdit()?'':'disabled')+'>Remove</button>'
+}
+function refreshControls(){
+ if(!toolsView)return;
+ const main=toolsView==='people'&&!pendingChoice;
+ show('roomTabs',main);show('roomActions',main&&$('roomScores').hidden&&started&&mode!=='guest');
+ for(const b of $('toolBody').querySelectorAll('[data-rm]'))b.disabled=!canEdit()
+}
+function plainTools(){
+ if(!toolsView)return;
+ const key=JSON.stringify([mode,players.map(p=>[p.color,p.ai,p.name,p.place])]);
+ if(key===toolsKey)return;toolsKey=key;
+ $('toolsTitle').textContent='Manage room';
+ $('toolBody').innerHTML=players.map(p=>'<div class="member"><span class="identity">'+personHTML({key:playerKey(p),paint:cfg.colours?.[p.color]||p.color,label:p.name})+'</span>'+removal(p)+'</div>').join('')
+}
+
 function renderRoster(){
   const box=$('players'),live=new Set(players.map(q=>q.color));
   for(const [k,el] of rosterRows)if(!live.has(k)){el.remove();rosterRows.delete(k);}
@@ -1064,6 +1332,10 @@ function renderRoster(){
       if(row)row.remove();
       row=document.createElement('div');row._id=id;rosterRows.set(q.color,row);
       row.innerHTML=`<span class="mini" style="--c:${HEX[q.color]}"></span><span class="n"><span class="nmrow"><span class="nm"></span><span class="sfx"></span></span><span class="sub"></span></span><span class="rmw"></span>`;
+      const detail=document.createElement('button');
+      detail.className='statsTap';detail.dataset.stats=q.color;
+      detail.setAttribute('aria-label',NAME[q.color]+' player stats');detail.title='View player stats';
+      row.appendChild(detail);
       const mini=row.querySelector('.mini'),nm=row.querySelector('.nm');
       if(q.ai){mini.innerHTML=ROBOT;nm.textContent=q.name;}
       else if(q.pid){mini.appendChild(pfFrame('avatar',q.pid));nm.appendChild(pfFrame('name',q.pid));}
@@ -1071,8 +1343,7 @@ function renderRoster(){
     }
     row.dataset.ink=cfg.colours?.[q.color];row.className='pl'+(i===cur?' cur':'');row.style.setProperty('--player',HEX[q.color]);
     row.querySelector('.sfx').textContent=[q.ai?'Bot':'',mode!=='local'&&isMine(q)?'You':'',F4()&&q.pid===lead?'Host':''].filter(Boolean).join(' · ');
-    row.querySelector('.sub').innerHTML=`${teamsOn()?`<span class="tchip" style="--t:${TEAMC[q.team]}">Team ${TEAMN[q.team]}</span> `:''}${q.place?`<b class="place">${ORD(q.place)}</b> `:''}${q.ai||mode==='local'?'':`<span class="stripe">${NAME[q.color]}</span> · `}${q.caps||0} ${q.caps===1?'capture':'captures'} · ${q.tokens.filter(t=>t===G.FIN).length}/${q.tokens.length} home`;
-    row.querySelector('.rmw').innerHTML=mode!=='guest'&&players.length>2&&!q.place&&!(mode==='host'&&q.owner==='local')?`<button class="rm" data-rm="${q.color}" ${canEdit()?'':'disabled'} aria-label="Remove ${esc(q.name)}">×</button>`:'';
+    row.querySelector('.sub').innerHTML=`${teamsOn()?`<span class="tchip" style="--t:${TEAMC[q.team]}">Team ${TEAMN[q.team]}</span> `:''}${q.place?`<b class="place">${ORD(q.place)}</b> `:''}${q.ai||mode==='local'?'':`<span class="stripe">${NAME[q.color]}</span> · `}${q.tokens.filter(t=>t===G.FIN).length}/${q.tokens.length} home`;
     if(box.children[i]!==row)box.insertBefore(row,box.children[i]||null);
   });
 }
@@ -1636,7 +1907,7 @@ function face(el,v,how){
 const dieEls=()=>cornerEls[cur]?cornerEls[cur].dice:[];
 function spin(){}
 function randFaces(){for(const d of dieEls())face(d,1+Math.floor(Math.random()*6),'tumble');}
-function log(m){logs.unshift(m);logs=logs.slice(0,6);}
+function log(m){logs.unshift(m);logs=logs.slice(0,16);}
 
 function quickMoves(p,indices){
  const box=$('quick');
@@ -1662,6 +1933,7 @@ function quickMoves(p,indices){
 }
 
 function render(){
+  bookResult();
   if(heldPawn&&!heldPawn.isConnected)hideLens();
   if(preview&&(!legalPreview(preview.pi,preview.ti)||preview.die!==sel||preview.v!==dice[sel]||preview.start!==players[cur].tokens[preview.ti]||preview.gameId!==gameId))clearPreview();
   const p=players[cur],mine=isMine(p);
@@ -1728,14 +2000,15 @@ function render(){
     landNext=false;
     $('hint').textContent=phase==='over'?'Game over.':p.ai?'Computer is playing…':!mine?`Waiting for ${p.name}…`:phase==='move'?(cfg.preview?((window.matchMedia?.('(hover: none)').matches||touchMode)?'Tap a pawn to preview, then tap it again.':'Hover to preview. Click a pawn to move.'):(usable.length>1?'Select a die, then a marked pawn.':'Choose a marked pawn.')):phase==='roll'?`Tap a die or press Space.`:'';
   }
-  renderRoster();polish();quickMoves(p,mvSet);
+  renderRoster();polish();updateStats();quickMoves(p,mvSet);
   const tr2=$('teamRow');tr2.hidden=true;
   tr2.querySelectorAll('[data-tm]').forEach(b=>{const n=Number(b.dataset.tm);b.classList.toggle('primary',(teamsOn()?cfg.teams:0)===n);b.disabled=n===3&&players.length<6;});
   const ed=canEdit();$('addRow').hidden=mode==='guest'||!players.length;$('addNote').hidden=F4()||mode!=='host';
   $('addCpu').disabled=$('addHum').disabled=!ed||players.length>=8;$('addHum').hidden=mode!=='local';
-  const ul=$('log');ul.innerHTML='';for(const m of logs){const li=document.createElement('li');li.textContent=m;ul.appendChild(li);}
+  const ul=$('log'),logKey=JSON.stringify(logs);
+  if(ul._key!==logKey){ul._key=logKey;ul.innerHTML='';for(const m of logs){const li=document.createElement('li');li.textContent=m;ul.appendChild(li)}}
   timerTrack();
-  if(F4()&&started)share();else if(mode==='host'&&started)broadcast({t:'state',s:{round:gameId,arms:G.cols,tl:tEnd?Math.max(0,tEnd-Date.now()):0,players:players.map(({cid,...r})=>r),cur,dice,used,phase,logs,winner,cfg}});
+  if(F4()&&started)share();else if(mode==='host'&&started)broadcast({t:'state',s:{round:gameId,session,arms:G.cols,tl:tEnd?Math.max(0,tEnd-Date.now()):0,players:players.map(({cid,...r})=>r),cur,dice,used,phase,logs,winner,cfg}});
   sounds();
 }
 
@@ -1754,6 +2027,7 @@ async function settleDice(){
   p.last=dice.slice();
   const free=!!cfg.first6&&!!p.fresh;
   if(free){dice[0]=6;p.last=dice.slice();}
+  p.sixesRolled=(p.sixesRolled||0)+dice.filter((v,i)=>v===6&&!(free&&i===0)).length;
   p.fresh=false;
   const lucky=cfg.dice>1?dice.every(v=>v===dice[0]):dice[0]===6;
   turnBonus=!!cfg.six&&lucky;
@@ -1793,7 +2067,7 @@ async function finishJourney(){
   if(np<=G.LAST){
     const a=absPos(p.color,np);
     if(!isSafe(a))for(const q of players){if(q===p||mate(p,q))continue;
-      q.tokens.forEach((t,k)=>{if(t>=0&&t<=G.LAST&&absPos(q.color,t)===a){q.tokens[k]=-1;p.caps=(p.caps||0)+1;if(cfg.cap)earned=true;log(`${nm} captured ${q.name}!`);}});}
+      q.tokens.forEach((t,k)=>{if(t>=0&&t<=G.LAST&&absPos(q.color,t)===a){q.tokens[k]=-1;q.lost=(q.lost||0)+1;if(!session.firstCapture){p.firstHit=true;session.firstCapture=true;}p.caps=(p.caps||0)+1;if(cfg.cap)earned=true;log(`${nm} captured ${q.name}!`);}});}
   }
   if(done(p)&&!p.place){
     if(teamsOn()){
@@ -2003,11 +2277,11 @@ function sounds(){
   if(phase==='roll'&&(prevPhase!=='roll'||cur!==prevCur)&&isMine(players[cur]))sfx('turn');
   prevSnap=snap;prevPhase=phase;prevCur=cur;prevWin=!!winner;
 }
-function sndLabel(){$('sndBtn').title=$('sndBtn').querySelector('span').textContent=muted?'Sound off':'Sound on';$('sndBtn').setAttribute('aria-label',$('sndBtn').title);$('sndBtn').setAttribute('aria-pressed',String(!muted));}
+function sndLabel(){$('sndBtn').title=$('sndBtn').querySelector('span').textContent='Sound';$('sndBtn').setAttribute('aria-label',$('sndBtn').title);$('sndBtn').setAttribute('aria-pressed',String(!muted));}
 $('sndBtn').addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('ludo-mute',muted?'1':'0');}catch(e){}sndLabel();if(!muted){ac();sfx('turn');}});
 document.addEventListener('pointerdown',()=>{if(!muted)ac();},{once:true});
 sndLabel();
-function panelSet(h){document.body.classList.toggle('nopanel',h);$('panelBtn').title=$('panelBtn').querySelector('span').textContent=h?'Show panel':'Hide panel';$('panelBtn').setAttribute('aria-label',$('panelBtn').title);$('panelBtn').setAttribute('aria-pressed',String(h));try{localStorage.setItem('ludo-nopanel',h?'1':'0');}catch(e){}}
+function panelSet(h){document.body.classList.toggle('nopanel',h);$('panelBtn').title=$('panelBtn').querySelector('span').textContent='Side panel';$('panelBtn').setAttribute('aria-label',$('panelBtn').title);$('panelBtn').setAttribute('aria-pressed',String(!h));try{localStorage.setItem('ludo-nopanel',h?'1':'0');}catch(e){}}
 $('panelBtn').addEventListener('click',()=>panelSet(!document.body.classList.contains('nopanel')));
 try{panelSet(localStorage.getItem('ludo-nopanel')==='1');}catch(e){}
 
@@ -2033,6 +2307,7 @@ function onToken(pi,ti){
 /* ---------- start / win ---------- */
 function canEnd(){return started&&!winner&&(mode==='local'||mode==='host'&&(!F4()||lead===selfId()))}
 function resetActivity(){
+ hideExtras();closeTools();
  clearInterval(spinT);spinT=null;tEnd=0;tPhase='';tCur=-1;sel=0;
  landNext=false;autoNow=false;journey=null;skipRoll=false;queuedChanges.clear();
  hideLens();clearPreview();
@@ -2048,7 +2323,7 @@ function rememberTeams(){
 let endingRound;
 $('endBtn').onclick=()=>{
  if(!canEnd())return;
- endingRound=gameId;$('endDialog').showModal();$('cancelEnd').focus()
+ closeTools();endingRound=gameId;$('endDialog').showModal();$('cancelEnd').focus()
 };
 $('cancelEnd').onclick=()=>$('endDialog').close();
 $('restartGame').onclick=()=>{
@@ -2063,11 +2338,11 @@ $('editGame').onclick=()=>{
 
 function begin(){
   if(mode==='guest')return;
-  resetActivity();delete cfg.trade;
+  resetActivity();delete cfg.trade;session.firstCapture=false;
   pendingResume=false;proofSent='';players.forEach(p=>{delete p.key});
   gid++;autoNow=false;tEnd=0;journey=null;skipRoll=false;earned=false;turnBonus=false;gameId=newCode();if(F4()){closeTools();syncLocal()}
   cur=0;sixes=0;logs=[];winner=null;sel=0;dice=Array(cfg.dice).fill(1);used=dice.map(()=>true);
-  players.forEach(p=>{p.tokens=Array(cfg.tokens).fill(-1);p.fresh=true;p.caps=0;p.place=0;p.last=[];});
+  players.forEach(p=>{p.tokens=Array(cfg.tokens).fill(-1);p.fresh=true;p.caps=0;p.lost=0;p.sixesRolled=0;p.firstHit=false;p.place=0;p.last=[];});
   if(cfg.teams&&players.some(p=>p.team==null))autoTeams();
   ['menu','setup','lobby','win'].forEach(id=>show(id,false));
   G=buildGeo(players.map(p=>p.color));drawBoard();$('rules').textContent=rulesText(cfg);
@@ -2075,6 +2350,7 @@ function begin(){
   if(players[0].ai)queueAI(325);
 }
 function showWin(){
+ hideExtras();resultPage('standings');
  if(closet.open)closet.close();
  closeTools();
  if(!winner)return;
@@ -2116,6 +2392,7 @@ function menuErr(m){$('menuErr').textContent=m;}
 function netOk(){if(window.Peer)return true;menuErr('Online play couldn’t load. Check your internet connection and reload the page.');return false;}
 
 function teardown(){
+  session=emptySession();hideExtras();closeTools();
   clearPreview();
   gid++;
   if(mode==='host')broadcast({t:'bye'});
@@ -2265,7 +2542,7 @@ function lobbyUpdate(){
   if(F4())return lobbyF();
   prepareSeats();
   if(seats.red&&!validFigure(seats.red.skin))seats.red.skin=storedLook()||defaultFigure('red');
-  const L={t:'lobby',code:roomCode,cfg,seats:Object.keys(seats).map(k=>({color:k,skin:seats[k].skin,ready:!!seats[k].ready,kind:seats[k].kind,name:seats[k].name||'',pid:seats[k].pid||'',fill:seats[k].fill||'off'}))};
+  const L={t:'lobby',code:roomCode,cfg,session,seats:Object.keys(seats).map(k=>({color:k,skin:seats[k].skin,ready:!!seats[k].ready,kind:seats[k].kind,name:seats[k].name||'',pid:seats[k].pid||'',fill:seats[k].fill||'off'}))};
   renderLobby(L);broadcast(L);
 }
 function startOnline(){
@@ -2337,6 +2614,7 @@ function takeCfg(c){
  cfg.sides={...c.sides};cfg.trade=c.trade&&{...c.trade};applyColours(c.colours)
 }
 function applyState(s){
+  importSession(s);
   if(mode==='guest'&&!F4()&&s.round&&gameId!==s.round){gid++;resetActivity();started=false;gameId=s.round;show('win',false)}
   const sig=s.players.map(p=>p.color+p.tokens.length).join(),fresh=!started||s.arms&&s.arms.join()!==G.cols.join()||sig!==players.map(p=>p.color+p.tokens.length).join();
   takeCfg(s.cfg);tEnd=s.tl?Date.now()+s.tl:0;
@@ -2357,7 +2635,7 @@ function applyState(s){
 /* lobby view (host and guest) */
 function renderLobby(L){
   const host=mode==='host',me=F4()?myColor:host?'red':myColor;
-  if(!host){takeCfg(L.cfg);if(!F4())seats=Object.fromEntries(L.seats.map(q=>[q.color,q]))}
+  if(!host){importSession(L);takeCfg(L.cfg);if(!F4())seats=Object.fromEntries(L.seats.map(q=>[q.color,q]))}
   const n=L.seats.filter(isActive).length;
   const people=L.seats.filter(q=>q.kind!=='open'),readyCount=people.filter(q=>q.ready).length;
   $('nCount').value=String(L.cfg?L.cfg.players:cfg.players);$('nCount').disabled=!host;
@@ -2454,7 +2732,7 @@ async function reclaim(id,m){
  if(mode!=='host'||gameId!==m.gameId||term!==m.term||!started||winner||chair(id)||!roomIds().includes(id))return;
  const p=players.find(q=>q.ai&&q.returnId&&q.key===key&&!roomIds().includes(q.returnId));
  if(!p)return;
- p.pid=id;p.ai=false;delete p.returnId;
+ reconnectScores(p.returnId,id);p.pid=id;p.ai=false;delete p.returnId;
  log(NAME[p.color]+' rejoined.');syncLocal();drawBoard();buildTokens();render()
 }
 function matchesFor(x){
@@ -2470,6 +2748,7 @@ function resumeKnown(x,automatic){
  for(const p of s.players){
    const old=x.bindings[p.color];
    p.pid=matches.find(([col])=>col===p.color)?.[1];p.ai=!p.pid;
+   if(old&&p.pid&&s.session)reconnectScores(old,p.pid,s.session);
    if(old&&!p.pid)p.returnId=old;
  }
  pendingResume=false;
@@ -2513,7 +2792,7 @@ function validState(s){
  return new Set(cols).size===cols.length&&s.players.every(p=>ALLC.includes(p.color)&&Array.isArray(p.tokens)&&p.tokens.length===s.cfg.tokens&&p.tokens.every(x=>Number.isInteger(x)&&x>=-1&&x<=fin))&&Array.isArray(s.dice)&&s.dice.length===s.cfg.dice&&s.dice.every(d=>Number.isInteger(d)&&d>=1&&d<=6)&&Array.isArray(s.used)&&Array.isArray(s.logs)&&['roll','move','shown','anim','rolling','over'].includes(s.phase)
 }
 function snap(clearSave=false){
- return copyState({started,people:roomIds(),audience,term,v:++serial,lead,gameId,clearSave,
+ return copyState({started,session,people:roomIds(),audience,term,v:++serial,lead,gameId,clearSave,
   arms:started?G.cols:null,players:started?players:[],seats:started?null:seats,cfg,cur,dice,used,phase,logs,winner,turnBonus,earned,sixes,autoNow,journey,skipRoll,tl:tEnd?Math.max(0,tEnd-Date.now()):0})
 }
 function multicast(packet){for(const id of roomIds())if(id!==selfId())F4T.send(id,packet)}
@@ -2644,7 +2923,7 @@ function chooseLeader(s){
 }
 function adopt(state){
  gid++;clearInterval(spinT);spinT=null;hold=true;
- const s=copyState(state);latest=copyState(state);serial=s.v;term=s.term;lead=s.lead;gameId=s.gameId;
+ const s=copyState(state);importSession(s);latest=copyState(state);serial=s.v;term=s.term;lead=s.lead;gameId=s.gameId;
  mode=lead===selfId()?'host':'guest';roomCode='TABLE';audience=s.audience;seats=s.seats;seatStamp='';
  takeCfg(s.cfg);winner=null;phase='idle';started=false;players=[];tEnd=0;journey=null;
  show('win',false);closeTools();netMsg('');
@@ -2673,6 +2952,7 @@ function continueGame(){
 }
 function receiveState(s){
  if(!validState(s))return;
+ if(!s.started)importSession(s);
  const previous=myColor,wasPlaying=started;
  if(started&&s.gameId!==gameId){gid++;resetActivity();closeTools();started=false;show('win',false)}
  serial=s.v;term=s.term;gameId=s.gameId;latest=copyState(s);audience=s.audience;
@@ -2778,16 +3058,18 @@ let lastPing=Date.now();
 let toolsView='',toolsKey='',pendingChoice=null,restoreGame=null;
 function closeTools(){toolsView='';toolsKey='';pendingChoice=null;restoreGame=null;if($('tools').open)$('tools').close()}
 function openTools(recover=false){
+ roomPage(false);
  toolsView=recover?'recover':'people';toolsKey='';pendingChoice=null;
  if(recover){
   restoreGame=readCheckpoint();if(!restoreGame)return closeTools()
  }
- refreshTools();if(!$('tools').open)$('tools').showModal()
+ refreshTools();refreshControls();if(!$('tools').open)$('tools').showModal()
 }
 const whoHTML=id=>'<span class="identity">'+pfSlot('avatar',id)+pfSlot('name',id)+(id===selfId()?'<small>You</small>':'')+'</span>';
 const roleButton=(action,id,text,col='')=>`<button class="btn slim" data-act="${action}" data-id="${esc(id)}" data-col="${col}">${text}</button>`;
 function refreshTools(){
- if(!toolsView||!F4())return;
+ if(!toolsView)return;
+ if(!F4())return plainTools();
  const host=mode==='host',me=chair(selfId()),ids=roomIds(),sp=spectators();
  const key=JSON.stringify([toolsView,started,lead,ids,storageOK,cfg.colours,activePeople().map(p=>[p.pid,p.color,!!p.place]),players.map(p=>[p.color,p.ai,!!p.place]),pendingChoice]);
  if(toolsKey===key)return;toolsKey=key;
@@ -2805,12 +3087,15 @@ function refreshTools(){
   h=person(a.id,'','')+'<p>'+({add:'The new player starts at base. Existing pawns keep their squares.',give:'They take over '+NAME[a.color]+' with all your pawns, rolls and captures. You’ll watch the game. Your host role stays unchanged.',host:'They’ll manage the Ludo table. Both of you keep your seats. If Free4Talk closes the app when its original owner leaves, reopen Ludo and choose Resume last game.',takebot:'They’ll take over '+NAME[a.color]+' and keep its progress.'})[a.do]+'</p><div class="row"><button class="btn" data-act="back">Cancel</button><button class="btn primary" data-act="yes">Confirm</button></div>'
  }else{
   const hand=id=>host&&id!==lead?roleButton('host',id,'Make host'):'';
-  h='<p>'+(host?'You manage this Ludo table. Passing host keeps your colour.':'Only the game host can add players. You can pass your own seat to a spectator.')+'</p>';
+  h='';
 
   h+='<h3>Playing</h3>';
   for(const p of activePeople()){
    const col=p.color||Object.keys(seats).find(k=>seats[k]===p);
-   h+=person(p.pid,hand(p.pid),NAME[col]+(p.pid===lead?' · Host':''))
+   h+=person(p.pid,hand(p.pid)+removal(p),NAME[col]+(p.pid===lead?' · Host':''))
+  }
+  if(started)for(const p of players.filter(q=>q.ai)){
+   h+='<div class="member"><span class="identity">'+personHTML({key:'b:'+p.color,paint:cfg.colours?.[p.color]||p.color})+'</span>'+removal(p)+'</div>'
   }
   h+='<h3>Spectators · '+sp.length+'</h3>';
   if(!sp.length)h+='<p>Friends who open this game in Free4Talk after it starts will appear here.</p>';
@@ -2823,8 +3108,9 @@ function refreshTools(){
   }
   if(started&&players.length>=8)h+='<p>All eight colours are in play. Transfer a seat or replace a computer.</p>';
   if(started)h+='<div id="roomStatus" class="'+(storageOK?'':'blocked')+'">'+(storageOK?'Saved on this device':'Storage blocked · resume unavailable on this device')+'</div>';
-  h+='<p class="help">Reopen in the same room within two hours. Returning players resume together. Use Resume last game to start sooner.</p>'
+  if(!started)h+='<p class="help">Reopen in the same room within two hours to resume an unfinished game.</p>'
  }
+ refreshControls();
  const root=$('toolBody'),scroll=$('tools').scrollTop,old=new Map([...root.querySelectorAll('.linkSeat')].map(b=>[b.dataset.id,b.value]));
  $('toolsTitle').textContent=title;root.innerHTML=h;mountProfiles(root);
  root.querySelectorAll('.linkSeat').forEach(b=>{if(old.has(b.dataset.id))b.value=old.get(b.dataset.id)});
@@ -2843,6 +3129,8 @@ function restoreTable(){
 $('tools').addEventListener('cancel',()=>{toolsView='';toolsKey='';pendingChoice=null;restoreGame=null});
 $('closeTools').onclick=closeTools;
 $('toolBody').onclick=e=>{
+ const remove=e.target.closest('[data-rm]');
+ if(remove&&!remove.disabled&&canEdit())return removePlayer(players.findIndex(p=>p.color===remove.dataset.rm));
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
  const {act,id,col}=b.dataset;
  if(act==='resume')return restoreTable();
@@ -2866,7 +3154,7 @@ function polish(){
  $('roomCount').textContent=F4()?String(roomIds().length):'';
  document.documentElement.style.setProperty('--active',HEX[p.color]);
  document.body.classList.toggle('many',players.length>4);
- if(F4())refreshTools()
+ if(toolsView){refreshTools();refreshControls()}
 }
 
 const DEF={red:'human'};
@@ -2910,7 +3198,7 @@ $('copyBtn').addEventListener('click',()=>{
   const v=$('linkOut').value;
   try{navigator.clipboard.writeText(v).then(()=>{$('copyBtn').textContent='Copied';setTimeout(()=>$('copyBtn').textContent='Copy link',1500);},()=>$('linkOut').select());}catch(e){$('linkOut').select();}
 });
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('endDialog').open&&!closet.open&&!$('tools').open&&!['BUTTON','SUMMARY'].includes(e.target.tagName)&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT'&&$('menu').hidden&&$('lobby').hidden&&$('setup').hidden&&phase==='roll'&&isMine(players[cur])){e.preventDefault();userRoll();}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['preferences','playerInfo','ruleBook'].some(id=>$(id).open)&&!$('endDialog').open&&!closet.open&&!$('tools').open&&!['BUTTON','SUMMARY'].includes(e.target.tagName)&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT'&&$('menu').hidden&&$('lobby').hidden&&$('setup').hidden&&phase==='roll'&&isMine(players[cur])){e.preventDefault();userRoll();}});
 
 if(!window.F4T)try{$('nameIn').value=localStorage.getItem('ludo-name')||'';}catch(e){}
 const q=new URLSearchParams(location.search).get('room')||(location.hash.length>1?location.hash.slice(1):'');
