@@ -109,7 +109,7 @@ h1 b:nth-child(1){color:var(--blue)}h1 b:nth-child(2){color:var(--yellow)}h1 b:n
 .room b{color:var(--ink);letter-spacing:2px}
 </style>
 <p id="notice" role="status" hidden></p><p class="net" id="net" hidden></p>
-<header><span class="brand"><span class="logo"><h1>Ludo</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn" id="pawnBtn" aria-label="Change pawns" title="Change pawns" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21v-2q0-2 2-2h10q2 0 2 2v2zM7 17q3-3 3-7h4q0 4 3 7M8 10h8"/><circle cx="12" cy="6" r="3.8"/></svg><span>Pawns</span></button><button class="btn f4only" id="manage" title="Table" aria-label="Table"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Table</span></button><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button></nav></header>
+<header><span class="brand"><span class="logo"><h1>Ludo</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn" id="pawnBtn" aria-label="Change pawns" title="Change pawns" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21v-2q0-2 2-2h10q2 0 2 2v2zM7 17q3-3 3-7h4q0 4 3 7M8 10h8"/><circle cx="12" cy="6" r="3.8"/></svg><span>Pawns</span></button><button class="btn f4only" id="manage" title="Table" aria-label="Table"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Table</span></button><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button><button id="endBtn" class="btn" hidden>End game</button></nav></header>
 
 <style>
 main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;padding:0 14px 30px;width:100%;max-width:1100px}
@@ -680,6 +680,192 @@ main{padding:0 0 7px;gap:var(--gap)}
 .token.shared::after,.token.shared.mv::after{content:'';display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--hitX);height:var(--hitY);pointer-events:auto}
 #quick .pieceChoice{display:grid;place-items:center;min-width:36px;height:36px;padding:1px 3px}
 #quick .pieceChoice svg{height:32px;width:28px}
+</style><style>/* Setup */
+#lobby .modal,#setup .modal{width:min(518px,100%);padding:16px clamp(14px,3vw,24px)}
+#setup .modal h2,.f4t #lobby .modal h2{font-size:44px}
+#lobby .byline,#setup .byline{margin:2px 0 14px}
+#seatList .lineup,#seats .lineup{display:flex;align-items:center;gap:10px;padding:4px 0;min-height:45px}
+.lineup .who{flex:1;min-width:0}
+#seatList .lineup .who select,#seats .lineup select{width:min(150px,100%);min-height:34px;padding-block:5px}
+#seats .lineup select{margin-left:auto}
+#seatList .lineup .pf-name,.mate .pf-name{min-width:0;flex:1;width:40px}
+#seatList .lineup .who .sfx{white-space:nowrap}
+#seatList .editSeat,#seats .editSeat,.fixedSeat{display:flex;flex:none;align-items:center;gap:6px;width:102px;min-height:37px;padding:2px 7px 2px 3px;margin:0;color:var(--ink);font:500 13px/1.15 DM,sans-serif;text-align:left}
+#seatList .editSeat,#seats .editSeat{border-color:#dec18b6b;background:#dab7700e;justify-content:space-between}
+.editSeat span:nth-child(2){flex:1}
+.editSeat small{display:block;font:400 10px/1.22 DM,sans-serif;color:var(--gold)}
+#seatList .editSeat span:last-child{margin:0}
+.lineup .tinyPawn{height:28px;width:21px}
+.sidePick{min-width:78px;flex:none;text-align:center;padding:8px 5px;color:var(--t);border:1px solid transparent;font:600 13px DM,sans-serif}
+button.sidePick{border-color:color-mix(in srgb,var(--t) 38%,transparent);background:color-mix(in srgb,var(--t) 7%,transparent);border-radius:8px;cursor:pointer}
+button.sidePick:hover{border-color:var(--t)}
+#swapNote:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#e4b26514;padding:9px;border-radius:8px;font-size:13px;color:var(--gold)}
+#swapNote span{flex:1 0 150px}
+#swatches:not([hidden]){display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:0 0 16px}
+#swatches button{display:grid;place-items:center;position:relative;padding:0;aspect-ratio:1;border-radius:50%;background:var(--sw);border:2px solid #ffffff61;font:700 17px DM,sans-serif;color:white;text-shadow:0 1px 3px #000;cursor:pointer}
+#swatches button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
+#swatches button:disabled{opacity:.5;cursor:default}
+#swatches button:disabled:after{content:'';position:absolute;height:2px;width:95%;background:white;transform:rotate(-45deg)}
+.sculpt.onyx{filter:grayscale(1) brightness(.75) contrast(1.24)}
+.mate{display:flex;gap:9px;align-items:center;padding:5px 0;min-height:39px;font-size:13px}
+.mate .pf-avatar{width:26px;height:26px;border-radius:50%}
+.mate button{margin-left:auto}
+#endBtn{color:#f2c2aa;border-color:#c784654f;white-space:nowrap}
+#endBtn[hidden],#swatches[hidden],#swapNote[hidden]{display:none!important}
+#endDialog,#squad{width:min(410px,94vw);padding:20px}
+#endDialog .btn{margin-top:7px}
+#endDialog h2,#teamTitle{margin:0;font:400 26px Georgia,serif;color:var(--ink)}
+#closeSquad{width:34px;min-height:34px;padding:0;font-size:20px}
+#nDet,#setup details{margin:9px 0}
+#nDet summary,#setup summary{padding:9px 0}
+#lobbyNote{font-size:13px}
+@media(max-width:500px){
+ #lobby,#setup{padding:6px}
+ #lobby .modal,#setup .modal{padding:13px 10px}
+ #seatList .lineup,#seats .lineup{gap:5px}
+ .sidePick{min-width:43px;padding:8px 5px}
+ .sidePick span{display:none}
+ #seatList .editSeat,#seats .editSeat,.fixedSeat{width:87px;gap:3px;padding-right:4px;font-size:12px}
+ #seatList .lineup .who{gap:4px}
+ #seatList .lineup .who .sfx{font-size:10px;max-width:40px;white-space:normal;text-align:right}
+ #seatList .lineup .who select,#seats .lineup select{width:min(130px,100%);font-size:12px}
+ #swatches:not([hidden]){gap:6px;grid-template-columns:repeat(5,1fr);justify-items:center}
+ #swatches button{width:36px}
+}
+/* Keep the turn block, roster and history steady for every action. */
+.side{scrollbar-gutter:stable;gap:8px}
+.side .card:first-child{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:19px 31px 42px 38px;gap:3px;flex:none;padding:10px 12px}
+.side .card:first-child .topline{grid-area:1/1;gap:4px}
+#turn{grid-area:2/1;align-self:center;margin:0;min-width:0}
+#rollNow{grid-area:3/1;margin:0;min-height:39px;height:40px;width:100%}
+#quick:not([hidden]){grid-area:3/1;flex-wrap:nowrap;overflow:auto;align-items:center;scrollbar-width:thin}
+#quick button{white-space:nowrap;flex:none;min-height:34px}
+#hint,#previewNote{grid-area:4/1;align-self:center;font-size:13px;line-height:1.3;margin:0;max-height:38px;overflow:auto}
+.side .card:first-child:has(#rollNow[hidden]):has(#quick[hidden]) :is(#hint,#previewNote){grid-row:3/5;align-self:center;max-height:72px}
+.side .card:nth-child(2){display:flex;flex-direction:column;min-height:0;flex:none;padding:10px 12px}
+#players{margin:6px 0 0;overflow:auto;scrollbar-width:thin;grid-template-columns:minmax(0,1fr);grid-auto-rows:54px}
+#players .pl{min-height:0;padding:4px 3px}
+#players .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#players .pl.cur{padding-left:7px}
+#players .tchip{padding:1px 5px;font-size:11px}
+#turnLabel:before,.mini,.dot{outline:1px solid #fff5}
+.side .card:nth-child(3){padding:10px 12px;min-height:91px;flex:1 0 91px}
+#log{overflow:auto;overflow-wrap:anywhere}
+main{flex-wrap:nowrap}
+@media(min-width:961px),(min-width:520px) and (min-aspect-ratio:6/5){
+ body,body.nopanel{--rail:clamp(224px,32vw,376px);--gap:clamp(6px,1vw,18px);--size:min(calc(100dvh - 8px),calc(100vw - var(--rail) - var(--gap) - 8px));--width:calc(var(--size) + var(--gap) + var(--rail));justify-content:center;position:relative}
+ main{flex-direction:row;align-items:flex-start;width:var(--width);gap:var(--gap);padding:0}
+ .side{width:var(--rail);flex:none;margin-top:48px;height:calc(var(--size) - 48px);overflow:auto;padding:0}
+ #players{max-height:clamp(163px,calc(var(--size) - 408px),445px)}
+ header{position:absolute;top:calc(50% - var(--size)/2);left:calc(50% + var(--width)/2 - var(--rail));width:var(--rail);padding:0 3px;height:43px;gap:4px}
+ header h1{font-size:30px}
+ header .brand .credit.hd,header .room,header nav :is(#manage,#pawnBtn,#menuBtn) span{display:none}
+ nav{margin-left:auto;gap:4px}
+ nav .btn,.f4t nav .btn#manage,nav .btn#pawnBtn,nav .btn#menuBtn{width:34px;height:34px;min-height:34px;padding:0}
+ nav #endBtn{width:auto;padding:0 8px;font-size:12px}
+ .f4t nav .btn#manage .ico{display:block}
+ body.nopanel{--size:min(calc(100dvh - 8px),calc(100vw - 76px));--width:var(--size)}
+ body.nopanel header{width:68px;left:calc(50% + var(--size)/2 + 3px);flex-direction:column;height:auto}
+ body.nopanel main{margin-right:68px}
+ body.nopanel header{left:calc(50% + var(--size)/2 - 31px)}
+ body.nopanel nav{flex-direction:column;margin:0;align-items:center}
+ body.nopanel nav #endBtn{padding:0 4px}
+}
+@media(min-width:520px) and (max-width:880px) and (min-aspect-ratio:6/5){
+ header .brand{display:none}nav{margin:auto}
+ #turnLabel{letter-spacing:.04em;font-size:10px}#tmr,#dieRead{font-size:10px}
+ #hint,#previewNote{font-size:12px}
+ .side .card:first-child,.side .card:nth-child(2){padding:7px}
+ #players .pl{gap:4px}
+ #players .sub{font-size:10px}
+}
+@media(min-width:1050px) and (min-height:490px) and (min-aspect-ratio:2/1){
+ body:not(.nopanel){--left:clamp(160px,14vw,215px);--width:calc(var(--size) + var(--rail) + 2 * var(--gap) + var(--left));--size:min(calc(100dvh - 8px),calc(100vw - var(--left) - var(--rail) - 2 * var(--gap) - 10px))}
+ body:not(.nopanel) main{padding-left:calc(var(--left) + var(--gap))}
+ body:not(.nopanel) header{left:calc(50% - var(--width)/2);width:var(--left);height:auto;flex-direction:column;align-items:stretch;text-align:left;background:linear-gradient(145deg,#211f1bef,#141412ed);padding:16px;border:1px solid var(--border);border-radius:12px;gap:14px}
+ .brand{flex-direction:column;align-items:flex-start;gap:3px}
+ header h1{font-size:44px}
+ header .brand .credit.hd,header .room{display:block;padding:0;border:0;font-size:12px;margin:0}
+ header .room{padding-top:11px;border-top:1px solid var(--border);color:var(--gold)}
+ body:not(.nopanel) nav{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px;margin:0}
+ body:not(.nopanel) nav .btn,body:not(.nopanel) nav .btn#pawnBtn,.f4t body:not(.nopanel) nav .btn#manage,body:not(.nopanel) nav .btn#menuBtn{grid-column:span 2;width:100%;height:40px;justify-content:flex-start;padding:0 10px;font-size:14px}
+ body:not(.nopanel) nav .btn.square{grid-column:span 1;justify-content:center}
+ body:not(.nopanel) nav :is(#manage,#pawnBtn,#menuBtn) span{display:inline}
+ body:not(.nopanel) nav #endBtn{margin-top:8px;justify-content:center}
+ .side{margin:0;height:var(--size)}
+ #players{max-height:clamp(164px,calc(var(--size) - 358px),460px)}
+}
+@media(max-width:519px),(max-width:960px) and (max-aspect-ratio:1.1999/1){
+ body,body.nopanel{--size:calc(100vw - 4px);--width:var(--size);justify-content:flex-start}
+ header,main{width:var(--size);padding:0}
+ main{flex-direction:column;align-items:center;gap:6px}
+ header{height:45px;padding:0 5px;gap:5px}
+ header .brand .credit.hd,header .room,header nav :is(#manage,#pawnBtn,#menuBtn) span{display:none}
+ nav{gap:4px;margin-left:auto}
+ nav .btn,.f4t nav .btn#manage,nav .btn#pawnBtn,nav .btn#menuBtn{width:34px;padding:0;min-height:34px;height:34px}
+ nav #endBtn{width:auto;padding:0 8px;font-size:12px}
+ .f4t nav .btn#manage .ico{display:block}
+ .side{width:100%;overflow:visible;scrollbar-gutter:auto;margin:0;height:auto;padding:0}
+ .side .card:first-child{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:19px 28px 37px;padding:8px 10px}
+ #rollNow{grid-area:1/2/3/3;width:80px;align-self:center}
+ #quick:not([hidden]){grid-area:3/1/4/3}
+ #hint,#previewNote{grid-area:3/1/4/3}
+ .side .card:first-child:has(#rollNow[hidden]):has(#quick[hidden]) :is(#hint,#previewNote){grid-row:3/4}
+ .side .card:first-child:has(#quick:not([hidden])) :is(#hint,#previewNote){grid-area:2/2;font-size:11px;max-width:40vw}
+ #players{max-height:none}
+}
+@media(max-width:355px){header h1{font-size:28px}nav{gap:3px}nav #endBtn{padding:0 5px}}
+.mate .pf-name{height:24px}
+.mate .pf-avatar{flex:none}
+#players .nmrow,#players .pl{flex-wrap:nowrap}
+#players .nmrow{gap:6px}
+#players .nm{flex:1 1 0}
+#players .pl .rmw:not(:empty){position:static;flex:none}
+#players .pl .sub{padding-right:0}
+#players .pl[data-ink=black] .stripe{color:#dddfea}
+#players .pl.cur[data-ink=black]{box-shadow:inset 2px 0 #b4b7c3;background:linear-gradient(90deg,#b9bfca23,transparent)}
+#turnLabel,#dieRead,#tmr{white-space:nowrap}
+#log{flex:1;min-height:0}
+html{overflow-x:clip}
+@media(max-width:519px),(max-width:960px) and (max-aspect-ratio:1.1999/1){
+ .side .card:first-child:has(#quick:not([hidden])) .topline{grid-area:1/1/2/3}
+ .side .card:first-child:has(#quick:not([hidden])) :is(#hint,#previewNote){max-height:30px}
+ #turnLabel{font-size:10px}
+ #dieRead,#tmr{font-size:11px}
+ #quick:not([hidden]){display:flex}
+ .side .card:nth-child(3){height:126px;flex:0 0 126px}
+ .side .card:nth-child(2){padding:9px 11px}
+ #players{grid-auto-rows:51px}
+ .wrap.poly{overflow:clip;overflow-clip-margin:2px}
+}
+@media(min-width:520px) and (min-aspect-ratio:6/5) and (max-width:985px){
+ .side .card:first-child .topline{gap:2px}
+ #players .pl .sub{font-size:10px}
+ #turnLabel{font-size:9px;letter-spacing:.04em}
+ #tmr,#dieRead{font-size:10px}
+}
+@media(min-width:520px) and (max-width:679px) and (min-aspect-ratio:6/5){
+ body{--rail:202px}
+ nav .btn,.f4t nav .btn#manage,nav .btn#pawnBtn,nav .btn#menuBtn{width:29px}
+ nav #endBtn{font-size:11px;padding-inline:4px}
+ #players .mini{display:none}
+ .f4t #players .mini:has(.pf-avatar){display:grid}
+ #players .pl .sub{white-space:normal;line-height:1.35}
+ #players{grid-auto-rows:62px}
+ #turnLabel:before{display:none}
+ #quick button{min-width:29px;padding:4px 5px}
+}
+@media(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:485px){
+ body.nopanel .brand{display:none}
+}
+#dieRead:not([hidden])+#tmr:not(:empty){padding-left:7px;border-left:1px solid #e3dbc94d;margin-left:3px}
+@media(max-width:519px),(max-width:960px) and (max-aspect-ratio:1.1999/1){
+ body,body.nopanel{--width:calc(100vw - 4px);--size:min(var(--width),calc(100dvh - 51px))}
+ header,main{width:var(--width)}
+}
+@media(min-width:520px) and (min-aspect-ratio:6/5) and (max-width:679px){
+ #dieRead:not([hidden])+#tmr:not(:empty){padding-left:3px;margin-left:1px}
+}
 </style><div id="pawnLens" aria-hidden="true" hidden></div>
 <div class="ov" id="menu">
   <div class="modal">
@@ -716,7 +902,7 @@ main{padding:0 0 7px;gap:var(--gap)}
     <div class="row"><input id="linkOut" readonly aria-label="Invite link"><button class="btn" id="copyBtn">Copy link</button></div>
     <div class="seat"><label for="nCount">Number of players</label><select id="nCount"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option></select></div>
     <div class="topline f4only"><h3>Players</h3><button id="lobbyManage" class="btn slim">Manage table</button></div>
-    <div id="seatList"></div><button id="roomPawn" class="btn pawnField" hidden></button>
+    <div id="swapNote" hidden></div><div id="seatList"></div>
     <h3 class="sech f4only">Spectating</h3>
     <div id="specList" class="f4only"></div>
     <button class="btn full" id="restore" hidden>Resume last game</button><details id="nDet"><summary>Advanced settings</summary><div class="set" id="nSet"></div></details>
@@ -725,10 +911,12 @@ main{padding:0 0 7px;gap:var(--gap)}
   </div>
 </div>
 
+<dialog id="squad" aria-labelledby="teamTitle"><div class="topline"><h2 id="teamTitle"></h2><button class="btn" id="closeSquad" aria-label="Close">×</button></div><div id="sideChoices"></div></dialog>
+<dialog id="endDialog" aria-labelledby="endTitle"><h2 id="endTitle">End this game?</h2><p>Everyone’s progress in this game will be cleared. Keep the same players and teams, or change the setup before starting again.</p><button class="btn primary full" id="editGame">End &amp; edit settings</button><button class="btn full" id="restartGame">Restart with current settings</button><button class="btn full" id="cancelEnd">Keep playing</button></dialog>
 <dialog id="closet" aria-labelledby="figureTitle">
 <div class="topline"><h2 id="figureTitle">Choose your pawn</h2><button id="closeCloset" class="btn" aria-label="Close">×</button></div>
 <div id="fitOwner"><span id="fitDot" class="dot"></span><span id="fitName"></span><select id="fitSeat" aria-label="Choose a seat"></select></div>
-<div id="fitChoices"></div><p id="fitNote"></p></dialog>
+<div id="swatches" hidden></div><div id="fitChoices"></div><p id="fitNote"></p></dialog>
 <dialog id="tools" aria-labelledby="toolsTitle"><div class="topline"><h2 id="toolsTitle">Table members</h2><button class="btn" id="closeTools" aria-label="Close">×</button></div><div id="toolBody"></div></dialog>
 <div class="ov" id="win" hidden>
   <div class="modal" style="text-align:center">
@@ -841,7 +1029,7 @@ function renderRoster(){
       else if(q.pid){mini.appendChild(pfFrame('avatar',q.pid));nm.appendChild(pfFrame('name',q.pid));}
       else{mini.textContent=(q.name||'?').trim().charAt(0).toUpperCase();nm.textContent=q.name;}
     }
-    row.className='pl'+(i===cur?' cur':'');row.style.setProperty('--player',HEX[q.color]);
+    row.dataset.ink=cfg.colours?.[q.color];row.className='pl'+(i===cur?' cur':'');row.style.setProperty('--player',HEX[q.color]);
     row.querySelector('.sfx').textContent=[q.ai?'Bot':'',mode!=='local'&&isMine(q)?'You':'',F4()&&q.pid===lead?'Host':''].filter(Boolean).join(' · ');
     row.querySelector('.sub').innerHTML=`${teamsOn()?`<span class="tchip" style="--t:${TEAMC[q.team]}">Team ${TEAMN[q.team]}</span> `:''}${q.place?`<b class="place">${ORD(q.place)}</b> `:''}${q.ai||mode==='local'?'':`<span class="stripe">${NAME[q.color]}</span> · `}${q.caps||0} ${q.caps===1?'capture':'captures'} · ${q.tokens.filter(t=>t===G.FIN).length}/${q.tokens.length} home`;
     row.querySelector('.rmw').innerHTML=mode!=='guest'&&players.length>2&&!q.place&&!(mode==='host'&&q.owner==='local')?`<button class="rm" data-rm="${i}" ${canEdit()?'':'disabled'} aria-label="Remove ${esc(q.name)}">×</button>`:'';
@@ -880,7 +1068,7 @@ function settingsHTML(px,editable){
 function fillSettings(px,c,editable,onChange){
   $(px+'Set').innerHTML=settingsHTML(px,editable);
   for(const s of SETTINGS){const el=$(`${px}-${s.k}`);el.value=String(c[s.k]);
-    if(editable)el.addEventListener('change',()=>{const v=el.value;cfg[s.k]=s.k==='leave'||s.k==='onleave'?v:Number(v);saveCfg();onChange&&onChange();});}
+    if(editable)el.addEventListener('change',()=>{const v=el.value;cfg[s.k]=s.k==='leave'||s.k==='onleave'?v:Number(v);saveCfg();onChange&&onChange(s.k);});}
 }
 function rulesText(c){
   const many=c.dice>1,m=c.dice==3?'triples':'doubles',parts=[];
@@ -975,8 +1163,145 @@ function drawBoard(){
   const t=$('tokens');t.style.setProperty('--tw',(96/S)+'%');t.style.setProperty('--th',(108/S)+'%');
 }
 const enamel={red:'#f22e30',yellow:'#ffce20',green:'#21d263',blue:'#3388ff',orange:'#ff811e',purple:'#b268f4',teal:'#0de5e2',pink:'#ff69be'};
+// Stable seat keys drive the geometry. Display colours are a separate permutation.
+const swatches=[...ALLC,'black'];
+const palette=Object.fromEntries(ALLC.map(k=>[k,[NAME[k],HEX[k],DARK[k],PIP[k],LIGHT[k],enamel[k]]]));
+palette.black=['Black','#262730','#565967','#121319','#bfc5d1','#22242e'];
+palette.teal=['Teal','#0bafbf','#085464','#007a87','#b5ffff','#15e3e5'];
+function applyColours(map){
+ const next={},free=new Set(swatches);
+ for(const k of ALLC)if(free.delete(map?.[k]))next[k]=map[k];
+ for(const k of ALLC)if(!next[k]){next[k]=free.has(k)?k:free.values().next().value;free.delete(next[k])}
+ cfg.colours=next;
+ if(ALLC.every(k=>NAME[k]===palette[next[k]][0]))return;
+ for(const k of ALLC)[NAME[k],HEX[k],DARK[k],PIP[k],LIGHT[k],enamel[k]]=palette[next[k]];
+ $('pdefs').innerHTML=ALLC.map(pawnPaint).join('');
+ $('turn')._sig=null;$('quick')._sig=null
+}
+const isActive=s=>s&&(s.kind!=='open'||s.fill==='ai');
+const liveKeys=()=>mode==='local'?seatColors(cfg.players):Object.keys(seats||{}).filter(k=>isActive(seats[k]));
+const required=()=>cfg.teams*2;
+const countSides=n=>cfg.teams?Math.max(2,Math.ceil(n/cfg.teams)):0;
+let seatStamp='';
+function prepareSeats(){
+ applyColours(cfg.colours);
+ const keys=liveKeys(),count=countSides(keys.length),sizes=Array(count).fill(0),sides={};
+ const stamp=JSON.stringify([cfg.teams,keys.map(k=>[k,seats?.[k]?.pid||seats?.[k]?.owner])]);
+ if(seatStamp!==stamp){delete cfg.trade;seatStamp=stamp}
+ if(count){
+   for(const k of keys){
+     const n=cfg.sides?.[k];
+     if(Number.isInteger(n)&&n>=0&&n<count&&sizes[n]<cfg.teams){sides[k]=n;sizes[n]++}
+   }
+   for(const k of keys)if(sides[k]==null){
+     const n=sizes.indexOf(Math.min(...sizes));sides[k]=n;sizes[n]++
+   }
+ }
+ cfg.sides=sides;
+ if(F4())for(const k of keys)seats[k].name=NAME[k]
+}
+function submitPick(a){
+ if(started)return;
+ if(F4())return sendCommand({do:'setup',...a});
+ if(mode==='guest')return send(hostConn,{t:'setup',...a});
+ changePick(a,mySeat(),true)
+}
+function changePick(a,own,host){
+ const k=a.k,keys=liveKeys(),local=mode==='local';
+ if(started||!keys.includes(k)||!(local||k===own||(host&&seats[k].kind==='open')))return false;
+ const sides=cfg.sides,to=a.to,trade=cfg.trade;
+ if(a.op==='colour'){
+   if(!swatches.includes(to))return false;
+   const other=ALLC.find(q=>cfg.colours[q]===to);
+   if(other===k)return true;
+   if(other&&keys.includes(other)&&!local&&seats[other].kind!=='open')return false;
+   if(other)cfg.colours[other]=cfg.colours[k];
+   cfg.colours[k]=to;applyColours(cfg.colours);
+ }else if(a.op==='figure'&&validFigure(to)&&host&&!local&&seats[k].kind==='open'){
+   seats[k].skin=to
+ }else if(cfg.teams&&keys.length>=required()){
+   if(a.op==='answer'){
+     if(!trade||a.nonce!==trade.nonce||![trade.from,trade.to].includes(k))return false;
+     if(a.yes&&k===trade.to)[sides[k],sides[trade.from]]=[sides[trade.from],sides[k]];
+     delete cfg.trade
+   }else if(trade)return false;
+   else if(a.op==='join'&&Number.isInteger(to)&&to>=0&&to<countSides(keys.length)&&keys.filter(q=>sides[q]===to).length<cfg.teams){
+     sides[k]=to
+   }else if(a.op==='swap'&&keys.includes(to)&&sides[k]!==sides[to]){
+     if(local||seats[to].kind==='open') [sides[k],sides[to]]=[sides[to],sides[k]];
+     else cfg.trade={from:k,to,nonce:newCode()}
+   }else return false
+ }else return false;
+ if(local)renderSeats();else lobbyUpdate();
+ return true
+}
+function outfit(k,skin,edit,own){
+ const art='<span class="tinyPawn">'+piece(skin,k)+'</span>';
+ return edit?'<button class="btn editSeat" '+(own?'id="roomPawn" ':'')+'data-outfit="'+k+'" aria-label="Change colour and pawn, '+NAME[k]+', '+titleFor(skin)+'">'+art+'<span>'+NAME[k]+'<small>'+titleFor(skin)+'</small></span>⌄</button>':'<span class="fixedSeat">'+art+NAME[k]+'</span>'
+}
+function teamTag(k,edit,n){
+ if(!cfg.teams||n<required()||cfg.sides[k]==null)return '';
+ const t=cfg.sides[k],tag=edit?'button':'span';
+ return '<'+tag+' class="sidePick" style="--t:'+TEAMC[t]+'" '+(edit?'data-side="'+k+'" aria-label="Change team for '+NAME[k]+'"':'')+'><span>Team </span>'+TEAMN[t]+(edit?' ⌄':'')+'</'+tag+'>'
+}
+function refreshPickers(){
+ if(closet.open&&fitting&&!started&&availableLooks().includes(fitting.k))showLooks(fitting.k);
+ if($('squad').open)openTeam($('squad').dataset.k);
+ const t=cfg.trade,bar=$('swapNote');
+ bar.hidden=!t||started;
+ if(!t||started)return;
+ const mine=mySeat(),ask=mine===t.to,canReply=ask||mine===t.from||mode==='host'&&seats[t.from]?.kind==='open';
+ bar.innerHTML='<span>'+NAME[t.from]+' wants to swap teams with '+NAME[t.to]+'.</span>'+(canReply?(ask?'<button class="btn slim primary" data-reply="yes">Accept</button>':'')+'<button class="btn slim" data-reply="no">'+(ask?'Decline':'Cancel')+'</button>':'');
+ bar.onclick=e=>{const r=e.target.dataset.reply;if(r)submitPick({op:'answer',k:ask?mine:t.from,yes:r==='yes',nonce:t.nonce})}
+}
+function openTeam(k){
+ const d=$('squad'),keys=liveKeys(),s=cfg.sides;
+ if(started||!cfg.teams||keys.length<required()||!availableLooks().includes(k)||cfg.trade){d.close();return}
+ d.dataset.k=k;
+ $('teamTitle').textContent=NAME[k]+' · Team '+TEAMN[s[k]];
+ let html='';
+ for(let i=0;i<countSides(keys.length);i++){
+  const members=keys.filter(q=>s[q]===i);
+  html+='<h3 style="color:'+TEAMC[i]+'">Team '+TEAMN[i]+(i===s[k]?' · Current':'')+'</h3>';
+  for(const q of members){
+   const person=mode==='local'?null:seats[q],ask=person&&person.kind!=='open';
+   const who=ask?(F4()?pfSlot('avatar',person.pid)+pfSlot('name',person.pid):esc(person.name)):'';
+   html+='<div class="mate"><span class="dot" style="background:'+HEX[q]+'"></span>'+NAME[q]+who+(s[k]===i?'':'<button class="btn slim" data-swap="'+q+'">'+(ask?'Ask to swap':'Swap')+'</button>')+'</div>'
+  }
+  if(i!==s[k]&&members.length<cfg.teams)html+='<button class="btn full" data-join="'+i+'">Join Team '+TEAMN[i]+'</button>'
+ }
+ $('sideChoices').innerHTML=html;mountProfiles($('sideChoices'));
+ if(!d.open)d.showModal()
+}
+$('sideChoices').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const k=$('squad').dataset.k;$('squad').close();
+ submitPick(b.dataset.swap?{op:'swap',k,to:b.dataset.swap}:{op:'join',k,to:+b.dataset.join})
+};
+$('closeSquad').onclick=()=>$('squad').close();
+for(const el of [$('seatList'),$('seats')])el.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.outfit)showLooks(b.dataset.outfit);
+ if(b.dataset.side)openTeam(b.dataset.side)
+};
+function colourChoices(k){
+ $('figureTitle').textContent=started?'Choose your pawn':'Colour & pawn';
+ const row=$('swatches');row.hidden=started;
+ if(started)return;
+ row.innerHTML=swatches.map(c=>{
+   const selected=cfg.colours[k]===c,q=ALLC.find(x=>cfg.colours[x]===c);
+   const busy=!selected&&mode!=='local'&&q&&isActive(seats?.[q])&&seats[q].kind!=='open';
+   const label=palette[c][0]+(busy?' · taken':'');
+   return '<button type="button" data-colour="'+c+'" style="--sw:'+palette[c][1]+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+selected+'" '+(busy?'disabled':'')+'>'+(selected?'✓':'')+'</button>'
+ }).join('')
+}
+$('swatches').onclick=e=>{
+ const c=e.target.closest('button')?.dataset.colour;
+ if(c&&fitting&&!started&&closet.open)submitPick({op:'colour',k:fitting.k,to:c})
+};
+
 function pawnPaint(k){
- const hi=LIGHT[k],c=enamel[k],dark=DARK[k];
+ const hi=LIGHT[k],c=enamel[k],dark=NAME[k]==="Black"?"#06070a":DARK[k];
  return `<linearGradient id="shaft-${k}"><stop stop-color="${dark}"/><stop offset=".16" stop-color="${c}"/><stop offset=".3" stop-color="${hi}"/><stop offset=".45" stop-color="${c}"/><stop offset=".66" stop-color="${c}"/><stop offset=".95" stop-color="${dark}"/><stop offset="1" stop-color="${c}"/></linearGradient>
  <radialGradient id="orb-${k}" cx=".33" cy=".22" r=".77"><stop stop-color="${hi}"/><stop offset=".29" stop-color="${c}"/><stop offset=".55" stop-color="${c}"/><stop offset=".94" stop-color="${dark}"/><stop offset="1" stop-color="${c}"/></radialGradient>`
 }
@@ -995,7 +1320,7 @@ const PAWN=k=>`<svg viewBox="0 0 40 48" aria-hidden="true">
 // A cosmetic belongs to a seat in the match. Only the small style key travels over the wire.
 const figures=['classic','knight','wizard'];
 function piece(s,k){
- const core=PAWN(k);
+ const core=NAME[k]==='Black'?PAWN(k).replace('stroke="#140c08" stroke-opacity=".42"','stroke="#d3d7df" stroke-opacity=".86"'):PAWN(k);
  if(s==='classic')return core;
  // Keep the bevel, footprint, solid colour and stem identical to Classic.
  const enamel='url(#shaft-'+k+')',ink='#201913';
@@ -1026,7 +1351,8 @@ function storedLook(k='mine'){
 function saveLook(k,s){try{localStorage.setItem('ludo:figure:v2:'+k,s)}catch{}}
 function localLook(k){return localLooks[k]||storedLook(k)||defaultFigure(k)}
 function portrait(s,k){
- return s==='classic'?PAWN(k):'<i aria-hidden="true" class="sculpt '+s+' '+k+'"></i>'
+ const key=cfg.colours?.[k]||k;
+ return s==='classic'?piece(s,k):'<i aria-hidden="true" class="sculpt '+s+' '+(key==='black'?'blue onyx':key)+'"></i>'
 }
 function dress(b,p,ti){
  const s=getFigure(p),k=p.color;
@@ -1050,31 +1376,35 @@ function mySeat(){
 }
 function availableLooks(){
  if(mode==='local')return started?players.map(p=>p.color):seatColors(cfg.players);
- const k=mySeat();return k?[k]:[]
+ const k=mySeat(),list=k?[k]:[];
+ if(mode==='host'&&!started)for(const q of liveKeys())if(seats[q].kind==='open')list.push(q);
+ return list
 }
 function showLooks(k){
  const cols=availableLooks();if(!cols.length)return;
  if(!cols.includes(k))k=cols[0];
  const s=currentFigure(k);if(!s)return;
- fitting={k,started,gameId};
+ fitting={k,started,gameId};colourChoices(k);
  $('fitSeat').innerHTML=cols.map(c=>'<option value="'+c+'">'+NAME[c]+'</option>').join('');
  $('fitSeat').value=k;$('fitSeat').hidden=cols.length===1;
  $('fitDot').style.background=HEX[k];
  $('fitName').textContent=cols.length===1?NAME[k]+' pawns':'Pawns for';
  $('fitChoices').innerHTML=figures.map(v=>'<button type="button" data-choice="'+v+'" aria-pressed="'+(s===v)+'"><span class="figureArt">'+portrait(v,k)+'</span><span>'+titleFor(v)+'</span>'+(v==='classic'?'':'<span class="miniPiece">'+piece(v,k)+'</span>')+'</button>').join('');
- $('fitNote').textContent=mode==='local'?'Choose a style for each colour. All pawns move the same way.':'Everyone at the table will see your pawns.';
+ $('fitNote').textContent=!started?'Select a colour, then a pawn. Changes apply immediately.':mode==='local'?'Choose a style for each colour. All pawns move the same way.':'Everyone at the table will see your pawns.';
  if(!closet.open)closet.showModal()
 }
 function checkLooks(){
+ if(started&&$('squad').open)$('squad').close();
+ const allowed=canEnd();
+ $('endBtn').hidden=!allowed;
+ if((!allowed||endingRound!==gameId)&&$('endDialog').open)$('endDialog').close();
  if(closet.open&&fitting&&(fitting.started!==started||fitting.gameId!==gameId||!availableLooks().includes(fitting.k)))closet.close();
  $('pawnBtn').hidden=!started||!availableLooks().length;
 }
 function lobbyLook(L,me){
  const s=L.seats.find(p=>p.color===me);
- const btn=$('roomPawn');btn.hidden=!s;
- if(!s)return;
+ const btn=$('seatList');if(!s)return;
  const v=getFigure(s,me);
- btn.innerHTML='<span class="tinyPawn">'+portrait(v,me)+'</span><span>Your pawn</span><strong>'+titleFor(v)+'</strong><span aria-hidden="true">›</span>';
  // Send a previously saved choice once when a new seat has no style yet.
  if(!validFigure(s.skin)&&storedLook()&&storedLook()!==v&&mode==='guest'&&btn._seat!==s.color+gameId+term){
   btn._seat=s.color+gameId+term;
@@ -1095,18 +1425,13 @@ function chooseLook(s){
   localLooks[k]=s;saveLook(k,s);
   if(started){const p=players.find(q=>q.color===k);p.skin=s;render()}
   else drawLocalPiece(k)
- }else{saveLook('mine',s);requestLook(k,s)}
+ }else if(!started&&k!==mySeat())submitPick({op:'figure',k,to:s});else{saveLook('mine',s);requestLook(k,s)}
 }
-function drawLocalPiece(k){
- const b=$('look-'+k),s=localLook(k);
- b.innerHTML='<span class="tinyPawn">'+portrait(s,k)+'</span><span>'+titleFor(s)+'</span><span aria-hidden="true">›</span>';
- b.setAttribute('aria-label','Change '+NAME[k]+' pawn, currently '+titleFor(s));
- b.onclick=()=>showLooks(k)
-}
+function drawLocalPiece(k){renderSeats()}
 $('closeCloset').onclick=()=>closet.close();
 $('fitSeat').onchange=e=>showLooks(e.target.value);
 $('fitChoices').onclick=e=>chooseLook(e.target.closest('[data-choice]')?.dataset.choice);
-$('roomPawn').onclick=$('pawnBtn').onclick=()=>showLooks(mode==='local'?players[cur]?.color:mySeat());
+$('pawnBtn').onclick=()=>showLooks(mode==='local'?players[cur]?.color:mySeat());
 function captureEffect(color,pos){
  if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const p=players[cur],s=getFigure(p);
@@ -1359,7 +1684,7 @@ function render(){
   $('addCpu').disabled=$('addHum').disabled=!ed||players.length>=8;$('addHum').hidden=mode!=='local';
   const ul=$('log');ul.innerHTML='';for(const m of logs){const li=document.createElement('li');li.textContent=m;ul.appendChild(li);}
   timerTrack();
-  if(F4()&&started)share();else if(mode==='host'&&started)broadcast({t:'state',s:{arms:G.cols,tl:tEnd?Math.max(0,tEnd-Date.now()):0,players:players.map(({cid,...r})=>r),cur,dice,used,phase,logs,winner,cfg}});
+  if(F4()&&started)share();else if(mode==='host'&&started)broadcast({t:'state',s:{round:gameId,arms:G.cols,tl:tEnd?Math.max(0,tEnd-Date.now()):0,players:players.map(({cid,...r})=>r),cur,dice,used,phase,logs,winner,cfg}});
   sounds();
 }
 
@@ -1439,10 +1764,11 @@ async function finishJourney(){
   await sleep(130);
   return step();
 }
+function queueAI(ms){const round=gid;setTimeout(()=>{if(gid===round&&started)aiGo()},ms)}
 function aiGo(){if(mode!=='guest'&&phase==='roll'&&players[cur]&&players[cur].ai)roll();}
 const ORD=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
-function again(){if(players[cur]&&players[cur].place)return nextTurn();autoNow=false;phase='roll';used=dice.map(()=>true);render();if(players[cur].ai)setTimeout(aiGo,325);}
-function nextTurn(){clearSpareTrack();autoNow=false;sixes=0;let n=0;do{cur=(cur+1)%players.length;n++;}while(players[cur].place&&n<players.length);phase='roll';used=dice.map(()=>true);render();if(players[cur].ai)setTimeout(aiGo,325);}
+function again(){if(players[cur]&&players[cur].place)return nextTurn();autoNow=false;phase='roll';used=dice.map(()=>true);render();if(players[cur].ai)queueAI(325);}
+function nextTurn(){clearSpareTrack();autoNow=false;sixes=0;let n=0;do{cur=(cur+1)%players.length;n++;}while(players[cur].place&&n<players.length);phase='roll';used=dice.map(()=>true);render();if(players[cur].ai)queueAI(325);}
 
 /* ---------- computer player ---------- */
 function threat(p,a){
@@ -1577,7 +1903,7 @@ function removePlayer(i){
     reshape();showWin();return;
   }
   reshape();
-  if(wasCur&&players[cur].ai)setTimeout(aiGo,325);
+  if(wasCur&&players[cur].ai)queueAI(325);
 }
 $('players').addEventListener('click',e=>{const t=e.target.closest('[data-team]');if(t){cycleTeam(Number(t.dataset.team));return;}const b=e.target.closest('[data-rm]');if(b)removePlayer(Number(b.dataset.rm));});
 $('teamRow').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b&&!b.disabled)setTeams(Number(b.dataset.tm));});
@@ -1639,16 +1965,48 @@ function onToken(pi,ti){
 }
 
 /* ---------- start / win ---------- */
+function canEnd(){return started&&!winner&&(mode==='local'||mode==='host'&&(!F4()||lead===selfId()))}
+function resetActivity(){
+ clearInterval(spinT);spinT=null;tEnd=0;tPhase='';tCur=-1;sel=0;
+ landNext=false;autoNow=false;journey=null;skipRoll=false;queuedChanges.clear();
+ hideLens();clearPreview();
+ for(const d of [closet,$('squad'),$('endDialog')])if(d.open)d.close()
+}
+function rememberTeams(){
+ cfg.sides=Object.fromEntries(players.map(p=>[p.color,p.team]));
+ if(mode==='local'){
+   cfg.players=players.length;
+   for(const p of players){DEF[p.color]=p.ai?'ai':'human';localLooks[p.color]=getFigure(p)}
+ }
+}
+let endingRound;
+$('endBtn').onclick=()=>{
+ if(!canEnd())return;
+ endingRound=gameId;$('endDialog').showModal();$('cancelEnd').focus()
+};
+$('cancelEnd').onclick=()=>$('endDialog').close();
+$('restartGame').onclick=()=>{
+ if(!canEnd()||gameId!==endingRound)return;
+ rememberTeams();begin()
+};
+$('editGame').onclick=()=>{
+ if(!canEnd()||gameId!==endingRound)return;
+ if(mode==='host')return backToTable();
+ rememberTeams();resetActivity();gid++;started=false;phase='idle';players=[];openSetup()
+};
+
 function begin(){
+  if(mode==='guest')return;
+  resetActivity();delete cfg.trade;
   pendingResume=false;proofSent='';players.forEach(p=>{delete p.key});
   gid++;autoNow=false;tEnd=0;journey=null;skipRoll=false;earned=false;turnBonus=false;gameId=newCode();if(F4()){closeTools();syncLocal()}
   cur=0;sixes=0;logs=[];winner=null;sel=0;dice=Array(cfg.dice).fill(1);used=dice.map(()=>true);
   players.forEach(p=>{p.tokens=Array(cfg.tokens).fill(-1);p.fresh=true;p.caps=0;p.place=0;p.last=[];});
-  autoTeams();
+  if(cfg.teams&&players.some(p=>p.team==null))autoTeams();
   ['menu','setup','lobby','win'].forEach(id=>show(id,false));
   G=buildGeo(players.map(p=>p.color));drawBoard();$('rules').textContent=rulesText(cfg);
   buildTokens();phase='roll';log('Game started. Good luck!');render();
-  if(players[0].ai)setTimeout(aiGo,325);
+  if(players[0].ai)queueAI(325);
 }
 function showWin(){
  if(closet.open)closet.close();
@@ -1708,25 +2066,28 @@ function teardown(){
 }
 function toMenu(msg){teardown();showRejoin();['setup','lobby','win'].forEach(id=>show(id,false));show('menu',true);menuErr(msg||'');if(F4())$('createBtn').style.display=msg?'':'none';}
 function backToTable(){
-  pendingResume=false;
+  if(mode!=='host')return;
+  resetActivity();pendingResume=false;rememberTeams();
+  cur=0;dice=Array(cfg.dice).fill(1);used=dice.map(()=>true);logs=[];
   if(F4()&&mode==='host'){
     gid++;const ids=roomIds();started=false;phase='idle';winner=null;tEnd=0;
     gameId=newCode();show('win',false);closeTools();audience=[];
-    const roster=players.slice();cfg.players=roster.length;
-    seats=Object.fromEntries(roster.map(p=>[p.color,p.ai||!ids.includes(p.pid)?openSeat(p.ai&&!p.returnId?'ai':'off'):{...seatFor(p.pid,p.color),skin:p.skin}]));
+    const roster=players.slice();cfg.players=Math.max(2,roster.length);
+    seats=Object.fromEntries(roster.map(p=>[p.color,p.ai||!ids.includes(p.pid)?{...openSeat(p.ai&&!p.returnId?'ai':'off'),skin:p.skin}:{...seatFor(p.pid,p.color),skin:p.skin}]));
     players=[];
-    for(const id of ids)if(!chair(id)){
-     const c=Object.keys(seats).find(k=>seats[k].kind==='open'&&seats[k].fill!=='ai');
-     if(c)seats[c]=seatFor(id,c)
-    }
+    audience=ids.filter(id=>!chair(id));
     lobbyF(true);return
   }
   if(mode!=='host')return;
   gid++;started=false;phase='idle';winner=null;tEnd=0;
   if(spinT){clearInterval(spinT);spinT=null;}
   broadcast({t:'tolobby'});
-  const ns={};for(const k of seatColors(cfg.players))ns[k]=k==='red'?(seats.red||{kind:'host',name:NAME.red,pid:F4T.me&&F4T.me.id}):{kind:'open',fill:seats[k]&&seats[k].kind==='open'?seats[k].fill:'off'};
-  for(const [id,g] of conns){if(g.spec){g.color=null;continue;}const c=Object.keys(ns).find(k=>ns[k].kind==='open');if(c){ns[c]={kind:'guest',owner:id,name:NAME[c],pid:id,cid:g.cid};g.color=c;}else g.color=null;send(g.conn,{t:'welcome',color:g.color||null,code:roomCode});}
+  const ns={};cfg.players=players.length;
+  for(const p of players){
+    ns[p.color]=p.ai?{...openSeat('ai'),skin:p.skin}:{kind:p.owner==='local'?'host':'guest',owner:p.owner,skin:p.skin,cid:p.cid,name:p.name};
+    const g=conns.get(p.owner);if(g){g.color=p.color;send(g.conn,{t:'welcome',color:p.color,code:roomCode})}
+  }
+  players=[];
   seats=ns;show('win',false);showLobby();lobbyUpdate();
 }
 function inviteLink(){return location.href.split(/[?#]/)[0]+'?room='+roomCode;}
@@ -1788,6 +2149,7 @@ function onGuestMsg(id,m){
     seats[c]={kind:'guest',owner:id,name:F4()?NAME[c]:g.name,pid:F4()?id:undefined,cid:g.cid};g.color=c;
     send(g.conn,{t:'welcome',color:c,code:roomCode});lobbyUpdate();return;
   }
+  if(m.t==='setup'&&!started&&g.color&&seats[g.color]?.owner===id)return changePick(m,g.color,false);
   if(m.t==='pawn'&&validFigure(m.skin)&&g.color&&g.color===m.color){
     const q=started?players.find(p=>p.owner===id&&!p.ai):seats[g.color];
     if(q&&q.owner===id&&q.skin!==m.skin){q.skin=m.skin;started?render():lobbyUpdate()}
@@ -1814,7 +2176,7 @@ function onGuestGone(id){
     const go=()=>{const i=players.indexOf(p);if(i<0||players.length<=2||phase==='over'||!p.ai)return;if(!canEdit())return setTimeout(go,300);if(p.cid)stash[p.cid]={color:p.color,skin:p.skin,team:p.team,tokens:p.tokens.slice(),caps:p.caps||0,geo:{LAST:G.LAST,FIN:G.FIN,L:G.L,cols:G.cols,start:G.start}};removePlayer(i);};
     setTimeout(go,300);
   }else{log(`${p.name} left. The computer takes over.`);render();}
-  if(players[cur]===p&&phase!=='over'){if(phase==='roll')setTimeout(aiGo,325);else if(phase==='move')step();}
+  if(players[cur]===p&&phase!=='over'){if(phase==='roll')queueAI(325);else if(phase==='move')step();}
 }
 function setSeatCount(n){
   if(F4()){
@@ -1834,16 +2196,18 @@ function setSeatCount(n){
 }
 function lobbyUpdate(){
   if(F4())return lobbyF();
+  prepareSeats();
   if(seats.red&&!validFigure(seats.red.skin))seats.red.skin=storedLook()||defaultFigure('red');
   const L={t:'lobby',code:roomCode,cfg,seats:Object.keys(seats).map(k=>({color:k,skin:seats[k].skin,kind:seats[k].kind,name:seats[k].name||'',pid:seats[k].pid||'',fill:seats[k].fill||'off'}))};
   renderLobby(L);broadcast(L);
 }
 function startOnline(){
   if(mode!=='host'||started)return;
+  prepareSeats();
   const order=F4()?ARMORDER.slice(4).concat(ARMORDER.slice(0,4)):playOrder(cfg.players);
   const list=order.filter(k=>seats[k]&&(seats[k].kind!=='open'||seats[k].fill==='ai'));
-  if(list.length<2)return;
-  players=list.map(k=>{const s=seats[k];return{color:k,skin:getFigure(s,k),ai:s.kind==='open',owner:s.kind==='host'?'local':s.kind==='guest'?s.owner:null,cid:s.cid,pid:s.pid,name:s.kind==='open'?NAME[k]:s.name,tokens:[]};});
+  if(list.length<Math.max(2,required()))return;
+  players=list.map(k=>{const s=seats[k];return{color:k,team:cfg.sides?.[k],skin:getFigure(s,k),ai:s.kind==='open',owner:s.kind==='host'?'local':s.kind==='guest'?s.owner:null,cid:s.cid,pid:s.pid,name:s.kind==='open'?NAME[k]:s.name,tokens:[]};});
   started=true;begin();
 }
 
@@ -1894,14 +2258,19 @@ function onHostMsg(m){
   if(!m||typeof m!=='object')return;
   if(m.t==='welcome'){myColor=m.color;menuErr('');if(!m.started)showLobby();else{show('menu',false);$('roomTag').innerHTML=window.F4T?'Free4Talk table':`Room <b>${esc(roomCode)}</b>`;}}
   else if(m.t==='lobby'){if(!started)renderLobby(m);}
-  else if(m.t==='tolobby'){gid++;started=false;winner=null;phase='idle';tEnd=0;if(spinT){clearInterval(spinT);spinT=null;}show('win',false);showLobby();}
+  else if(m.t==='tolobby'){resetActivity();gid++;started=false;winner=null;phase='idle';tEnd=0;if(spinT){clearInterval(spinT);spinT=null;}show('win',false);showLobby();}
   else if(m.t==='bye'){forgetRoom();toMenu('The host ended the game.');}
   else if(m.t==='removed'){myColor=null;log('The host removed you from the game. You can keep watching.');render();}
   else if(m.t==='full')toMenu('That room is full or the game already started.');
   else if(m.t==='state')applyState(m.s);
 }
-function takeCfg(c){if(c&&typeof c==='object')for(const k in DEFCFG)if(k in c)cfg[k]=c[k];}
+function takeCfg(c){
+ if(!c||typeof c!=='object')return;
+ for(const k in DEFCFG)if(k in c)cfg[k]=c[k];
+ cfg.sides={...c.sides};cfg.trade=c.trade&&{...c.trade};applyColours(c.colours)
+}
 function applyState(s){
+  if(mode==='guest'&&!F4()&&s.round&&gameId!==s.round){gid++;resetActivity();started=false;gameId=s.round;show('win',false)}
   const sig=s.players.map(p=>p.color+p.tokens.length).join(),fresh=!started||s.arms&&s.arms.join()!==G.cols.join()||sig!==players.map(p=>p.color+p.tokens.length).join();
   takeCfg(s.cfg);tEnd=s.tl?Date.now()+s.tl:0;
   const prevCur=cur;
@@ -1921,22 +2290,24 @@ function applyState(s){
 /* lobby view (host and guest) */
 function renderLobby(L){
   const host=mode==='host',me=F4()?myColor:host?'red':myColor;
-  if(!host)takeCfg(L.cfg);
+  if(!host){takeCfg(L.cfg);if(!F4())seats=Object.fromEntries(L.seats.map(q=>[q.color,q]))}
+  const n=L.seats.filter(isActive).length;
   $('nCount').value=String(L.cfg?L.cfg.players:cfg.players);$('nCount').disabled=!host;
   const seatHTML=L.seats.map(s=>{
     let who;
     if(s.kind==='open')who=host?`<select id="f-${s.color}" aria-label="${NAME[s.color]} seat"><option value="off">Open seat</option><option value="ai">Computer</option></select>`:(s.fill==='ai'?'Computer':'Open seat');
     else{const sf=(s.kind==='host'?' · host':'')+(s.color===me?' (you)':'');who=F4()&&s.pid?pfSlot('avatar',s.pid)+pfSlot('name',s.pid)+`<span class="sfx">${sf}</span>`:esc(s.name)+sf;}
-    return `<div class="seat">${s.kind==='open'?'<span class="dot" style="background:'+HEX[s.color]+'"></span>':'<span class="tinyPawn" title="'+titleFor(getFigure(s))+'">'+portrait(getFigure(s),s.color)+'</span>'}<label>${NAME[s.color]}</label><span class="who">${who}</span></div>`;
+    const k=s.color,edit=k===me||host&&s.kind==='open'&&s.fill==='ai';
+    return '<div class="seat lineup">'+outfit(k,getFigure(s),edit,k===me)+'<span class="who">'+who+'</span>'+(isActive(s)?teamTag(k,edit,n):'')+'</div>';
   }).join('');
   const seatsNew=$('seatList')._h!==seatHTML;
   if(seatsNew){$('seatList').innerHTML=seatHTML;$('seatList')._h=seatHTML;mountProfiles($('seatList'));}
   if(host&&seatsNew)L.seats.filter(s=>s.kind==='open').forEach(s=>{const el=$('f-'+s.color);el.value=s.fill;el.addEventListener('change',()=>{seats[s.color].fill=el.value;lobbyUpdate();});});
   if(F4())refreshTools();const open=$('nDet').open;fillSettings('n',cfg,host,()=>lobbyUpdate());$('nDet').open=open;
-  const n=L.seats.filter(s=>s.kind!=='open'||s.fill==='ai').length;
-  $('startOnline').hidden=!host;$('startOnline').disabled=n<2;
-  $('lobbyNote').textContent=host?(n<2?'Waiting for a friend to join. You can also make a seat a computer player.':`${n} players ready. Start when everyone is in.`):(F4()&&!myColor?'You are spectating. Tap “Join as player” to take a seat if one is free.':'Waiting for the host to start…');
-  lastL=L;checkLooks();lobbyLook(L,me);
+  const short=n<required();
+  $('startOnline').hidden=!host;$('startOnline').disabled=n<2||short;
+  $('lobbyNote').textContent=short?'Teams of '+cfg.teams+' need at least '+required()+' players. Add players or change Teams in Advanced settings.':host?(n<2?'Waiting for a friend to join. You can also make a seat a computer player.':`${n} players ready. Start when everyone is in.`):(F4()&&!myColor?'You are spectating. Tap “Join as player” to take a seat if one is free.':'Waiting for the host to start…');
+  lastL=L;checkLooks();lobbyLook(L,me);refreshPickers();
   if(F4()){
     const seated=new Set(L.seats.filter(s=>s.pid).map(s=>s.pid)),meId=F4T.me&&F4T.me.id;
     const sp=roomIds().filter(id=>!seated.has(id)).map(id=>({id}));
@@ -2084,10 +2455,11 @@ function syncLocal(){
  players.forEach(p=>{p.name=NAME[p.color];p.owner=p.ai?null:p.pid===lead?'local':p.pid});
 }
 function lobbyF(clear=false){
+ if(mode==='host')prepareSeats();
  myColor=Object.keys(seats).find(k=>seats[k].pid===selfId())||null;
  const data={cfg,seats:Object.keys(seats).map(k=>({...seats[k],color:k}))};
  showLobby();renderLobby(data);
- const saved=mode==='host'&&readCheckpoint();
+ const saved=!clear&&mode==='host'&&readCheckpoint();
  show('restore',!!saved);
  if(saved)$('restore').textContent=(matchesFor(saved).length||saved.own&&ticket(saved.saved.gameId,false))?'Resume last game · keep colours':'Resume last game · match seats';
  show('lobbyManage',true);share(clear)
@@ -2105,7 +2477,15 @@ function seatTable(n,people){
    if(k)next[k]=seatFor(id,k);else remaining.push(id)
  }
  for(const id of remaining){
-   const c=cols.find(k=>!next[k].pid);if(c)next[c]=seatFor(id,c)
+   const c=cols.find(k=>!next[k].pid);
+   if(c){
+     const old=Object.keys(seats||{}).find(q=>seats[q].pid===id);
+     if(old&&old!==c&&cfg.colours){
+       [cfg.colours[old],cfg.colours[c]]=[cfg.colours[c],cfg.colours[old]];
+       if(cfg.sides)[cfg.sides[old],cfg.sides[c]]=[cfg.sides[c],cfg.sides[old]]
+     }
+     next[c]=seatFor(id,c)
+   }
  }
  seats=next;cfg.players=n
 }
@@ -2140,6 +2520,10 @@ function command(id,m){
  if(mode!=='host'||!a||!roomIds().includes(id)||m.term!==term||m.gameId!==gameId)return;
  const host=id===lead,person=chair(id),target=a.id;
  const reject=()=>{if(host)notifyUI('The table changed. Try again.');else F4T.send(id,{type:'retry',s:latest})};
+ if(a.do==='setup'){
+   if(!started&&!changePick(a,Object.keys(seats).find(k=>seats[k].pid===id),host))reject();
+   return
+ }
  if(a.do==='pawn'){
    if(!person||!validFigure(a.skin)||(started?person.color!==a.color:seats[a.color]!==person))return;
    if(person.skin===a.skin)return;
@@ -2199,7 +2583,7 @@ function chooseLeader(s){
 function adopt(state){
  gid++;clearInterval(spinT);spinT=null;hold=true;
  const s=copyState(state);latest=copyState(state);serial=s.v;term=s.term;lead=s.lead;gameId=s.gameId;
- mode=lead===selfId()?'host':'guest';roomCode='TABLE';audience=s.audience;seats=s.seats;
+ mode=lead===selfId()?'host':'guest';roomCode='TABLE';audience=s.audience;seats=s.seats;seatStamp='';
  takeCfg(s.cfg);winner=null;phase='idle';started=false;players=[];tEnd=0;journey=null;
  show('win',false);closeTools();netMsg('');
  if(s.started){
@@ -2221,24 +2605,26 @@ function continueGame(){
  if(phase==='rolling')return settleDice();
  if(journey)return finishJourney();
  if(skipRoll){skipRoll=false;return nextTurn()}
- if(phase==='roll'){if(players[cur].ai)setTimeout(aiGo,320);return}
+ if(phase==='roll'){if(players[cur].ai)queueAI(320);return}
  if(phase==='move'&&!players[cur].ai)return;
  phase='shown';step()
 }
 function receiveState(s){
  if(!validState(s))return;
  const previous=myColor,wasPlaying=started;
+ if(started&&s.gameId!==gameId){gid++;resetActivity();closeTools();started=false;show('win',false)}
  serial=s.v;term=s.term;gameId=s.gameId;latest=copyState(s);audience=s.audience;
  checkpoint(s);netMsg('');
  if(!s.started){
-   if(started){gid++;show('win',false);closeTools();tEnd=0}
+   cur=s.cur;dice=s.dice;used=s.used;logs=s.logs||[];
+   if(started){gid++;resetActivity();show('win',false);closeTools();tEnd=0}
    started=false;phase='idle';winner=null;players=[];seats=s.seats;takeCfg(s.cfg);return lobbyF()
  }
  myColor=s.players.find(p=>!p.ai&&p.pid===selfId())?.color||null;
  if(wasPlaying&&previous!==myColor){
    started=false;closeTools();notifyUI(myColor?'You’re playing '+NAME[myColor]+'.':'You’re now spectating.')
  }
- if(!wasPlaying)closeTools();
+ if(!started)closeTools();
  applyState(s)
 }
 function reconcileGame(takingOver=false){
@@ -2348,7 +2734,7 @@ const roleButton=(action,id,text,col='')=>`<button class="btn slim" data-act="${
 function refreshTools(){
  if(!toolsView||!F4())return;
  const host=mode==='host',me=chair(selfId()),ids=roomIds(),sp=spectators();
- const key=JSON.stringify([toolsView,started,lead,ids,storageOK,activePeople().map(p=>[p.pid,p.color,!!p.place]),players.map(p=>[p.color,p.ai,!!p.place]),pendingChoice]);
+ const key=JSON.stringify([toolsView,started,lead,ids,storageOK,cfg.colours,activePeople().map(p=>[p.pid,p.color,!!p.place]),players.map(p=>[p.color,p.ai,!!p.place]),pendingChoice]);
  if(toolsKey===key)return;toolsKey=key;
  const person=(id,buttons,role)=>`<div class="member">${whoHTML(id)}<small>${role||''}</small><div class="actions">${buttons}</div></div>`;
  let h='',title='Table members';
@@ -2356,7 +2742,7 @@ function refreshTools(){
   title='Resume game';
   const s=restoreGame.saved;
   h='<p>Match each colour to a player below. Unassigned colours will be played by the computer. Your saved dice, moves and scores stay intact.</p>';
-  h+=ids.map((id,i)=>person(id,'<select class="linkSeat" aria-label="Assign colour" data-id="'+esc(id)+'"><option value="">Spectator</option>'+s.players.map(p=>'<option value="'+p.color+'">'+NAME[p.color]+' · '+p.tokens.filter(t=>t>=0).length+' out</option>').join('')+'</select>','')).join('');
+  h+=ids.map((id,i)=>person(id,'<select class="linkSeat" aria-label="Assign colour" data-id="'+esc(id)+'"><option value="">Spectator</option>'+s.players.map(p=>'<option value="'+p.color+'">'+(palette[s.cfg.colours?.[p.color]]?.[0]||NAME[p.color])+' · '+p.tokens.filter(t=>t>=0).length+' out</option>').join('')+'</select>','')).join('');
   h+='<p id="restoreErr" role="alert"></p><button class="btn primary full" data-act="resume">Resume game</button>'
  }else if(pendingChoice){
   const a=pendingChoice;
@@ -2417,7 +2803,7 @@ function polish(){
  const ready=phase==='roll'&&isMine(p);
  const selection=phase==='move'&&isMine(p);
  $('dieRead').hidden=!selection;
- $('dieRead').textContent=selection?'Selected die · '+dice[sel]:'';
+ $('dieRead').textContent=selection?'Die · '+dice[sel]:'';
  $('rollNow').hidden=!ready;$('rollNow').disabled=!ready;
  $('turnLabel').textContent=phase==='over'?'Final result':isMine(p)?'Your turn':'Current turn';
  $('playersCount').textContent=players.length;
@@ -2430,18 +2816,23 @@ function polish(){
 
 const DEF={red:'human'};
 function renderSeats(){
-  $('seats').innerHTML=seatColors(cfg.players).map(k=>`<div class="seat"><span class="dot" style="background:${HEX[k]}"></span><label for="s-${k}">${NAME[k]}</label><button type="button" class="btn pawnField" id="look-${k}"></button><select id="s-${k}"><option value="human">Player</option><option value="ai">Computer</option></select></div>`).join('');
-  seatColors(cfg.players).forEach(k=>{$('s-'+k).value=DEF[k]||'ai';drawLocalPiece(k)});
+  prepareSeats();
+  $('seats').innerHTML=seatColors(cfg.players).map(k=>'<div class="seat lineup">'+outfit(k,localLook(k),true,false)+'<select id="s-'+k+'" aria-label="'+NAME[k]+' seat"><option value="human">Player</option><option value="ai">Computer</option></select>'+teamTag(k,true,cfg.players)+'</div>').join('');
+  for(const k of seatColors(cfg.players)){const e=$('s-'+k);e.value=DEF[k]||'ai';e.onchange=()=>DEF[k]=e.value}
+  $('startBtn').disabled=cfg.players<required();
+  $('err').textContent=cfg.players<required()?'Teams of '+cfg.teams+' need at least '+required()+' players.':'';
+  refreshPickers()
 }
 function openSetup(){
   menuErr('');show('menu',false);show('setup',true);
-  $('oCount').value=String(cfg.players);renderSeats();fillSettings('o',cfg,true);
+  $('oCount').value=String(cfg.players);renderSeats();fillSettings('o',cfg,true,k=>{if(k==='teams')renderSeats()});
 }
 $('oCount').addEventListener('change',()=>{cfg.players=Number($('oCount').value);saveCfg();renderSeats();});
 function startLocal(){
+  if(mode!=='local'||cfg.players<required()||started)return;
   started=true;
   mode='local';
-  players=playOrder(cfg.players).map(k=>{const ai=$('s-'+k).value==='ai';return{color:k,skin:localLook(k),ai,owner:ai?null:'local',name:NAME[k],tokens:[]};});
+  players=playOrder(cfg.players).map(k=>{const ai=$('s-'+k).value==='ai';return{color:k,team:cfg.sides?.[k],skin:localLook(k),ai,owner:ai?null:'local',name:NAME[k],tokens:[]};});
   begin();
 }
 
@@ -2459,12 +2850,12 @@ $('startOnline').addEventListener('click',startOnline);
 $('leaveBtn').addEventListener('click',()=>toMenu());
 $('menuBtn').addEventListener('click',()=>toMenu());
 $('winMenu').addEventListener('click',()=>toMenu());
-$('againBtn').addEventListener('click',()=>{if(mode==='host')begin();else{started=false;show('win',false);openSetup();}});
+$('againBtn').addEventListener('click',()=>{if(mode==='host')begin();else if(mode==='local'){rememberTeams();started=false;show('win',false);openSetup();}});
 $('copyBtn').addEventListener('click',()=>{
   const v=$('linkOut').value;
   try{navigator.clipboard.writeText(v).then(()=>{$('copyBtn').textContent='Copied';setTimeout(()=>$('copyBtn').textContent='Copy link',1500);},()=>$('linkOut').select());}catch(e){$('linkOut').select();}
 });
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!closet.open&&!$('tools').open&&!['BUTTON','SUMMARY'].includes(e.target.tagName)&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT'&&$('menu').hidden&&$('lobby').hidden&&$('setup').hidden&&phase==='roll'&&isMine(players[cur])){e.preventDefault();userRoll();}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('endDialog').open&&!closet.open&&!$('tools').open&&!['BUTTON','SUMMARY'].includes(e.target.tagName)&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT'&&$('menu').hidden&&$('lobby').hidden&&$('setup').hidden&&phase==='roll'&&isMine(players[cur])){e.preventDefault();userRoll();}});
 
 if(!window.F4T)try{$('nameIn').value=localStorage.getItem('ludo-name')||'';}catch(e){}
 const q=new URLSearchParams(location.search).get('room')||(location.hash.length>1?location.hash.slice(1):'');
