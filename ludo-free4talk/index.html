@@ -1141,6 +1141,13 @@ body.nopanel:has(#takeBack:not([hidden])) #preferences>#returnInSettings{display
 #fitChoices button{padding-top:24px}
 .portraitBadge{position:absolute;left:3px;bottom:39px;width:28%;aspect-ratio:3/4;filter:drop-shadow(0 1px 2px black)}
 @media(max-width:480px){#seatList .lineup select.sidePick,#seats .lineup select.sidePick{width:69px;font-size:12px;padding:2px}.lineup .who .sfx{display:none}.lineup .who .pf-name{width:0}.portraitBadge{width:24%;bottom:35px}}
+</style><style>
+.corner.on .die.sel .f{background-color:#fff3cc;box-shadow:0 0 0 .29cqw #271803,0 0 0 .56cqw #ffd16a}
+.corner.on .die.sel{opacity:1}
+.pickMark:after{height:max(2px,.5cqw);background:#ffda7b}
+.token.mv:not(.inspecting):not(:focus-visible)::before{background:#ffdf7e66;box-shadow:0 0 0 .17cqw #271703,0 0 0 .44cqw #ffe299,0 0 0 .56cqw #38230c}
+.token.shared.mv:not(.inspecting):not(:focus-visible)::before{background:#fff2b88c;box-shadow:0 0 0 .22cqw #281907,0 0 0 .58cqw #ffd36d}
+#quick .qd[aria-pressed=true]{background:#ffe2a1;color:#20170c;border-color:#ffce68}
 </style><div id="pawnLens" aria-hidden="true" hidden></div>
 <div class="ov" id="menu">
   <div class="modal">
@@ -1177,7 +1184,7 @@ body.nopanel:has(#takeBack:not([hidden])) #preferences>#returnInSettings{display
     <div class="row"><input id="linkOut" readonly aria-label="Invite link"><button class="btn" id="copyBtn">Copy link</button></div>
     <div class="seat"><label for="nCount">Number of players</label><select id="nCount"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option></select></div>
     <div class="topline f4only"><h3>Players</h3><button id="lobbyManage" class="btn slim">Manage room</button></div>
-    <div id="swapNote" hidden></div><div id="seatList"></div>
+    <div id="seatList"></div>
     <h3 class="sech f4only">Spectating</h3>
     <div id="specList" class="f4only"></div>
     <button class="btn full" id="restore" hidden>Resume last game</button><details id="nDet"><summary>Advanced settings</summary><div class="set" id="nSet"></div></details>
@@ -1480,7 +1487,7 @@ const SETTINGS=[
   {k:'three',label:'Three 6s lose the turn',hint:'With 2–3 dice: three matching rolls',opts:[[1,'On'],[0,'Off']]},
   {k:'safe',label:'Safe star squares',opts:[[1,'On'],[0,'Off']]},
   {k:'timer',label:'Turn timer',hint:'Auto-plays missed turns. In Free4Talk, a bot covers you after two misses.',opts:[[0,'Off'],[20,'20 seconds'],[40,'40 seconds']]},
-  {k:'teams',label:'Teams',hint:'Needs 4+ players (6+ for teams of 3)',opts:[[0,'Off'],[2,'Teams of 2'],[3,'Teams of 3']]},
+  {k:'teams',label:'Teams',hint:'Choose teams beside each name. Uneven sides are allowed.',opts:[[0,'Off'],[2,'2 teams'],[3,'3 teams'],[4,'4 teams']]},
   {k:'onleave',label:'If someone leaves online',opts:[['cpu','Computer takes over'],['remove','Remove them']]},
 ];
 const DEFCFG={players:4,preview:1,dice:1,tokens:4,first6:0,leave:'6',six:1,cap:1,home:1,three:1,safe:1,onleave:'cpu',teams:0,timer:0};
@@ -1494,7 +1501,7 @@ function settingsHTML(px,editable){
 function fillSettings(px,c,editable,onChange){
   $(px+'Set').innerHTML=settingsHTML(px,editable);
   for(const s of SETTINGS){const el=$(`${px}-${s.k}`);el.value=String(c[s.k]);
-    if(editable)el.addEventListener('change',()=>{const v=el.value;cfg[s.k]=s.k==='leave'||s.k==='onleave'?v:Number(v);saveCfg();onChange&&onChange(s.k);});}
+    if(editable)el.addEventListener('change',()=>{const v=el.value;if(s.k==='teams')cfg.sides={};cfg[s.k]=s.k==='leave'||s.k==='onleave'?v:Number(v);saveCfg();onChange&&onChange(s.k);});}
 }
 function rulesText(c){
   const many=c.dice>1,m=c.dice==3?'triples':'doubles',parts=[];
@@ -1507,7 +1514,7 @@ function rulesText(c){
   if(c.six&&c.three)parts.push(`Three ${many?m:'6s'} in a row lose the turn.`);
   parts.push(c.safe?'Star and start squares are safe.':'No safe squares.');
   if(c.timer)parts.push(`Each turn has ${c.timer} seconds, then it plays automatically.`);
-  parts.push(c.teams?`Teams of ${c.teams}: teammates can’t capture each other, and a team wins as soon as one of its players gets all tokens home.`:'When a player finishes, the others keep playing for the next places.');
+  parts.push(c.teams?`Teammates can’t capture each other, and a team wins as soon as one of its players gets all tokens home.`:'When a player finishes, the others keep playing for the next places.');
   return parts.join(' ');
 }
 
@@ -1606,8 +1613,8 @@ function applyColours(map){
 }
 const isActive=s=>s&&(s.kind!=='open'||s.fill==='ai');
 const liveKeys=()=>mode==='local'?seatColors(cfg.players):Object.keys(seats||{}).filter(k=>isActive(seats[k]));
-const required=()=>cfg.teams*2;
-const countSides=n=>cfg.teams?Math.max(2,Math.ceil(n/cfg.teams)):0;
+const countSides=()=>cfg.teams||0;
+const teamIssue=keys=>cfg.teams&&keys.length>=2&&new Set(keys.map(k=>cfg.sides[k])).size<2?'Choose at least two different teams to start.':'';
 let seatStamp='';
 function prepareSeats(){
  applyColours(cfg.colours);
@@ -1617,7 +1624,7 @@ function prepareSeats(){
  if(count){
    for(const k of keys){
      const n=cfg.sides?.[k];
-     if(Number.isInteger(n)&&n>=0&&n<count&&sizes[n]<cfg.teams){sides[k]=n;sizes[n]++}
+     if(Number.isInteger(n)&&n>=0&&n<count){sides[k]=n;sizes[n]++}
    }
    for(const k of keys)if(sides[k]==null){
      const n=sizes.indexOf(Math.min(...sizes));sides[k]=n;sizes[n]++
@@ -1634,35 +1641,19 @@ function submitPick(a){
 }
 function changePick(a,own,host){
  const k=a.k,keys=liveKeys(),local=mode==='local';
- if(started||!keys.includes(k)||!(local||k===own||(host&&(seats[k].kind==='open'||['join','swap'].includes(a.op)||(a.op==='answer'&&!a.yes)))))return false;
- const sides=cfg.sides,to=a.to,trade=cfg.trade;
+ if(started||!keys.includes(k)||!(local||k===own||(host&&(seats[k].kind==='open'||a.op==='join'))))return false;
+ const sides=cfg.sides,to=a.to;
  if(a.op==='colour'){
    if(!swatches.includes(to))return false;
    const other=ALLC.find(q=>cfg.colours[q]===to);
    if(other===k)return true;
    if(other&&keys.includes(other)&&!local&&seats[other].kind!=='open')return false;
    if(other)cfg.colours[other]=cfg.colours[k];
-   cfg.colours[k]=to;applyColours(cfg.colours);;
+   cfg.colours[k]=to;applyColours(cfg.colours);
  }else if(a.op==='figure'&&validFigure(to)&&host&&!local&&seats[k].kind==='open'){
    seats[k].skin=to
- }else if(cfg.teams&&keys.length>=required()){
-   if(a.op==='answer'){
-     if(!trade||a.nonce!==trade.nonce||![trade.from,trade.to].includes(k))return false;
-     if(a.yes&&k===trade.to){
-       [sides[k],sides[trade.from]]=[sides[trade.from],sides[k]];
-       
-     }
-     delete cfg.trade
-   }else if(trade&&host&&['join','swap'].includes(a.op)){delete cfg.trade;return changePick(a,own,host)}else if(trade)return false;
-   else if(a.op==='join'&&Number.isInteger(to)&&to>=0&&to<countSides(keys.length)&&keys.filter(q=>sides[q]===to).length<cfg.teams){
-     sides[k]=to;
-   }else if(a.op==='swap'&&keys.includes(to)&&sides[k]!==sides[to]){
-     if(local||host||seats[to].kind==='open'){
-       [sides[k],sides[to]]=[sides[to],sides[k]];
-       
-     }
-     else cfg.trade={from:k,to,nonce:newCode()}
-   }else return false
+ }else if(a.op==='join'&&Number.isInteger(to)&&to>=0&&to<countSides()){
+   sides[k]=to
  }else return false;
  if(local)renderSeats();else lobbyUpdate();
  return true
@@ -1672,37 +1663,21 @@ function outfit(k,skin,edit,own){
  return edit?'<button class="btn editSeat" '+(own?'id="roomPawn" ':'')+'data-outfit="'+k+'" aria-label="Change colour and pawn, '+NAME[k]+', '+titleFor(skin)+'">'+art+'<span>'+NAME[k]+'<small>'+titleFor(skin)+'</small></span>⌄</button>':'<span class="fixedSeat">'+art+NAME[k]+'</span>'
 }
 function teamTag(k,edit,n){
- if(!cfg.teams||n<required()||cfg.sides[k]==null)return '';
+ if(!cfg.teams||cfg.sides[k]==null)return '';
  const t=cfg.sides[k],style=' style="--t:'+TEAMC[t]+'"';
  if(!edit)return '<span class="sidePick"'+style+'><span>Team </span>'+TEAMN[t]+'</span>';
- let options='<option value="" selected>Team '+TEAMN[t]+'</option>';
- const keys=liveKeys();
- for(let i=0;i<countSides(n);i++){
-   if(i===t)continue;
-   const group=keys.filter(q=>cfg.sides[q]===i);
-   if(group.length<cfg.teams)options+='<option value="join:'+i+'">Join Team '+TEAMN[i]+'</option>';
-   for(const q of group){
-     const ask=mode==='guest'&&seats[q].kind!=='open';
-     options+='<option value="swap:'+q+'">Team '+TEAMN[i]+' · '+(ask?'Ask to swap with ':'Swap with ')+NAME[q]+'</option>'
-   }
- }
- return '<select class="sidePick"'+style+' data-side="'+k+'" aria-label="Change team for '+NAME[k]+'" '+(cfg.trade&&mode==='guest'?'disabled':'')+'>'+options+'</select>'
+ const options=TEAMN.slice(0,countSides()).map((name,i)=>'<option value="'+i+'" '+(i===t?'selected':'')+'>Team '+name+'</option>').join('');
+ return '<select class="sidePick"'+style+' data-side="'+k+'" aria-label="Change team for '+NAME[k]+'">'+options+'</select>'
 }
 function refreshPickers(){
  if(closet.open&&fitting&&!started&&availableLooks().includes(fitting.k))showLooks(fitting.k);
- const t=cfg.trade,bar=$('swapNote');
- bar.hidden=!t||started;
- if(!t||started)return;
- const mine=mySeat(),ask=mine===t.to,canReply=ask||mine===t.from||mode==='host';
- bar.innerHTML='<span>'+NAME[t.from]+' wants to swap teams with '+NAME[t.to]+'.</span>'+(canReply?(ask?'<button class="btn slim primary" data-reply="yes">Accept</button>':'')+'<button class="btn slim" data-reply="no">'+(ask?'Decline':'Cancel')+'</button>':'');
- bar.onclick=e=>{const r=e.target.dataset.reply;if(r)submitPick({op:'answer',k:ask?mine:t.from,yes:r==='yes',nonce:t.nonce})}
 }
 for(const el of [$('seatList'),$('seats')]){
  el.onclick=e=>{const b=e.target.closest('button[data-outfit]');if(b)showLooks(b.dataset.outfit)};
  el.addEventListener('change',e=>{
    const b=e.target;if(!b.dataset.side||!b.value)return;
-   const [op,to]=b.value.split(':');b.value='';
-   submitPick({op,k:b.dataset.side,to:op==='join'?Number(to):to})
+   const to=Number(b.value);b.value=String(cfg.sides[b.dataset.side]);
+   submitPick({op:'join',k:b.dataset.side,to})
  })
 }
 function colourChoices(k){
@@ -2001,6 +1976,17 @@ function wirePawn(el,pi,ti){
   if(el._inspected&&(e.detail!==0||e.pointerType)){el._inspected=false;return}
   const input=e.pointerType||pressed;pressed='';
   const touch=input==='touch'||input==='pen'||(!input&&e.detail>0&&window.matchMedia?.('(hover:none)').matches);
+  if(touch&&el._group&&phase==='move'&&isMine(players[cur])){
+    const legal=movableFor(players[cur],sel);
+    const pick=el._group.find(({t})=>t.pi===cur&&legal.includes(t.ti)&&preview?.pin&&preview.el===t.el)
+      ||el._group.find(({t})=>t.pi===cur&&legal.includes(t.ti)&&t.el===el)
+      ||el._group.find(({t})=>t.pi===cur&&legal.includes(t.ti));
+    if(pick){
+      const t=pick.t;
+      if(legalPreview(t.pi,t.ti)&&!(preview?.pin&&preview.el===t.el&&preview.die===sel)){showPreview(t.pi,t.ti,true);return}
+      clearPreview();onToken(t.pi,t.ti);return
+    }
+  }
   if(touch&&legalPreview(pi,ti)&&!(preview?.pin&&preview.el===el&&preview.die===sel)){showPreview(pi,ti,true);return}
   clearPreview();onToken(pi,ti)
  })
@@ -2036,7 +2022,8 @@ function buildTokens(){
 const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const FROT={1:'rotateY(0deg)',2:'rotateY(-90deg)',3:'rotateX(-90deg)',4:'rotateX(90deg)',5:'rotateY(90deg)',6:'rotateY(180deg)'};
 const FPOS=[[1,'rotateY(0deg)'],[6,'rotateY(180deg)'],[2,'rotateY(90deg)'],[5,'rotateY(-90deg)'],[3,'rotateX(90deg)'],[4,'rotateX(-90deg)']];
-const pipsHTML=v=>[...Array(9)].map((_,i)=>`<i class="${FACES[v].includes(i)?'on':''}"></i>`).join('');
+const pipCache=[];
+const pipsHTML=v=>pipCache[v]??=[...Array(9)].map((_,i)=>`<i class="${FACES[v].includes(i)?'on':''}"></i>`).join('');
 let landNext=false;
 function face(el,v,how){
   if(!el._f){el.innerHTML='<span class="f"></span>';el._f=el.firstChild;}
@@ -2100,8 +2087,11 @@ function render(){
       if(k>=first+len){first+=len;row++;len=Math.floor((n-first)/(rows-row))}
       const dx=(k-first-(len-1)/2)*sx,dy=(row-(rows-1)/2)*sy;
       const el=t.el,s=scale;
-      el.classList.toggle('shared',n>1);
       el._group=n>1?g:null;
+      const mv=t.pi===cur&&mvSet.includes(t.ti);
+      if(el._gx===x&&el._gy===y&&el._n===n&&el._slot===k&&el._board===G&&el._can===mv)return;
+      el._gx=x;el._gy=y;el._n=n;el._slot=k;el._board=G;el._can=mv;
+      el.classList.toggle('shared',n>1);
       el._dx=dx;el._dy=dy;
       if(n>1){el.style.setProperty("--hitX",(n>12?72:100)*sx/(.96*s)+"%");el.style.setProperty("--hitY",(n>12?72:100)*sy/(1.08*s)+"%")}
       el.style.zIndex=n>1?'4':'';
@@ -2109,7 +2099,6 @@ function render(){
       if(pl!==undefined&&(Math.abs(pl-L)>.01||Math.abs(pt-T)>.01)){pawnTravel(t,el,L,T)}
       t.el._l=L;t.el._t=T;t.el.style.left=L+'%';t.el.style.top=T+'%';
       t.el.style.setProperty('--s',s);
-      const mv=t.pi===cur&&mvSet.includes(t.ti);
       t.el.classList.toggle('mv',mv);t.el.setAttribute('aria-disabled',String(!mv));t.el.tabIndex=mv?0:-1;
     });
   }
@@ -2149,7 +2138,6 @@ function render(){
   }
   renderRoster();polish();updateStats();quickMoves(p,mvSet);
   const tr2=$('teamRow');tr2.hidden=true;
-  tr2.querySelectorAll('[data-tm]').forEach(b=>{const n=Number(b.dataset.tm);b.classList.toggle('primary',(teamsOn()?cfg.teams:0)===n);b.disabled=n===3&&players.length<6;});
   const ed=canEdit();$('addRow').hidden=mode==='guest'||!players.length;$('addNote').hidden=F4()||mode!=='host';
   $('addCpu').disabled=$('addHum').disabled=!ed||players.length>=8;$('addHum').hidden=mode!=='local';
   const ul=$('log'),logKey=JSON.stringify(logs);
@@ -2360,12 +2348,17 @@ setInterval(runClock,250);
 
 /* ---------- teams ---------- */
 const TEAMN=['A','B','C','D'],TEAMC=['#38bdf8','#f472b6','#a3e635','#fbbf24'];
-const teamsOn=()=>cfg.teams>0&&players.length>=(cfg.teams==3?6:4);
-const teamCount=()=>Math.min(4,Math.max(2,Math.ceil(players.length/cfg.teams)));
+const teamsOn=()=>cfg.teams>0&&players.some(p=>p.team!==players[0]?.team);
+const teamCount=()=>cfg.teams||2;
 const mate=(p,q)=>teamsOn()&&p!==q&&p.team===q.team;
 const done=q=>q.tokens.every(t=>t===G.FIN);
 function autoTeams(){if(!cfg.teams)return;const k=teamCount();players.forEach((p,i)=>p.team=i%k);}
-function freeTeam(){const k=Math.min(4,Math.max(2,Math.ceil((players.length+1)/cfg.teams))),n=Array(k).fill(0);players.forEach(p=>{if(p.team<k)n[p.team]++;});return n.indexOf(Math.min(...n));}
+function freeTeam(){
+ const sizes=Array(teamCount()).fill(0);
+ for(const p of players)if(p.team<sizes.length)sizes[p.team]++;
+ const pool=sizes.filter(Boolean),min=pool.length>=2?Math.min(...pool):Math.min(...sizes);
+ return sizes.indexOf(min)
+}
 function setTeams(n){return;cfg.teams=n;autoTeams();log(n?`Teams of ${n} are on.`:'Teams are off.');$('rules').textContent=rulesText(cfg);render();}
 function cycleTeam(i){return;const p=players[i];if(!p)return;p.team=((p.team||0)+1)%teamCount();log(`${p.name} moved to Team ${TEAMN[p.team]}.`);render();}
 
@@ -2448,6 +2441,7 @@ function removePlayer(i){
   const wasCur=i===cur;
   if(p.owner&&p.owner!=='local'){const g=conns.get(p.owner);if(g){send(g.conn,{t:'removed'});g.color=null;}}
   players.splice(i,1);
+  if(cfg.teams&&!teamsOn())log('Only one team remains. Playing individually.');
   for(const q of players)if(q.rivals)delete q.rivals[p.color];
   if(i<cur)cur--;
   if(wasCur){cur=cur%players.length;while(players[cur].place&&players.some(p=>!p.place))cur=(cur+1)%players.length;autoNow=false;tEnd=0;sixes=0;phase='roll';used=dice.map(()=>true);}
@@ -2800,7 +2794,7 @@ function startOnline(){
   prepareSeats();
   const order=F4()?ARMORDER.slice(4).concat(ARMORDER.slice(0,4)):playOrder(cfg.players);
   const list=order.filter(k=>seats[k]&&(seats[k].kind!=='open'||seats[k].fill==='ai'));
-  if(list.length<Math.max(2,required()))return;
+  if(list.length<2||teamIssue(list))return;
   players=list.map(k=>{const s=seats[k];return{color:k,team:cfg.sides?.[k],skin:getFigure(s,k),ai:s.kind==='open',owner:s.kind==='host'?'local':s.kind==='guest'?s.owner:null,cid:s.cid,pid:s.pid,name:s.kind==='open'?NAME[k]:s.name,tokens:[]};});
   started=true;begin();
 }
@@ -2861,7 +2855,7 @@ function onHostMsg(m){
 function takeCfg(c){
  if(!c||typeof c!=='object')return;
  for(const k in DEFCFG)if(k in c)cfg[k]=c[k];
- cfg.sides={...c.sides};cfg.trade=c.trade&&{...c.trade};applyColours(c.colours)
+ cfg.sides={...c.sides};applyColours(c.colours)
 }
 function applyState(s){
   importSession(s);
@@ -2899,9 +2893,9 @@ function renderLobby(L){
   if(seatsNew){$('seatList').innerHTML=seatHTML;$('seatList')._h=seatHTML;mountProfiles($('seatList'));}
   if(host&&seatsNew)L.seats.filter(s=>s.kind==='open').forEach(s=>{const el=$('f-'+s.color);el.value=s.fill;el.addEventListener('change',()=>{seats[s.color].fill=el.value;lobbyUpdate();});});
   if(F4())refreshTools();const open=$('nDet').open;fillSettings('n',cfg,host,()=>{lobbyUpdate()});$('nDet').open=open;
-  const short=n<required();
-  $('startOnline').hidden=!host;$('startOnline').disabled=n<2||short;
-  $('lobbyNote').textContent=short?'Teams of '+cfg.teams+' need at least '+required()+' players. Add players or change Teams in Advanced settings.':host?(n<2?'Waiting for a friend to join. You can also make a seat a computer player.':''):(F4()&&!myColor?'You are spectating. Tap “Join as player” to take a seat if one is free.':'Waiting for the host to start…');
+  const short=teamIssue(L.seats.filter(isActive).map(s=>s.color));
+  $('startOnline').hidden=!host;$('startOnline').disabled=n<2||!!short;
+  $('lobbyNote').textContent=short?short:host?(n<2?'Waiting for a friend to join. You can also make a seat a computer player.':''):(F4()&&!myColor?'You are spectating. Tap “Join as player” to take a seat if one is free.':'Waiting for the host to start…');
   lastL=L;checkLooks();lobbyLook(L,me);refreshPickers();
   if(F4()){
     const seated=new Set(L.seats.filter(s=>s.pid).map(s=>s.pid)),meId=F4T.me&&F4T.me.id;
@@ -3144,7 +3138,7 @@ function command(id,m){
  if(a.do==='host'&&host&&target!==lead&&roomIds().includes(target)&&(!started||stable())){
    if(started)log('The game host changed.');
    const state=snap();state.term++;state.lead=target;
-   multicast({type:'pass',s:state});adopt(state);notifyUI('Hosting transferred. Your colour stays with you.');return
+   handoff=state;multicast({type:'pass',s:state});adopt(state);notifyUI('Hosting transferred. Your colour stays with you.');return
  }
  if(a.do==='back'&&started&&person&&!winner)return backAtTable(person);
  if(!started||!stable())return reject();
@@ -3201,6 +3195,7 @@ function continueGame(){
 }
 function receiveState(s){
  if(!validState(s))return;
+ lastPing=Date.now();
  if(!s.started)importSession(s);
  const previous=myColor,wasPlaying=started;
  if(started&&s.gameId!==gameId){gid++;resetActivity();closeTools();started=false;show('win',false)}
@@ -3246,11 +3241,12 @@ function connectTable(){
     mode='guest';lead=id;hello();return
   }
   if(m.type==='hello'){
-   if(mode==='host'&&latest)F4T.send(id,{type:'state',s:latest});
-   else if(lead&&id!==lead)F4T.send(id,{type:'redirect',id:lead});
+   if(mode==='host'&&latest)F4T.send(id,{type:'state',s:{...latest,tl:tEnd?Math.max(1,tEnd-Date.now()):0}});
+   else if(lead&&id!==lead)F4T.send(id,{type:'redirect',id:lead,term});
+   else if(id===lead&&handoff&&handoff.term===term)F4T.send(id,{type:'pass',s:handoff});
    return
   }
-  if(m.type==='redirect'&&id===lead&&!latest&&m.id!==id&&roomIds().includes(m.id)&&m.id!==selfId()){lead=m.id;hello();return}
+  if(m.type==='redirect'&&id===lead&&(!latest||m.term>term)&&m.id!==id&&roomIds().includes(m.id)&&m.id!==selfId()){lead=m.id;hello();return}
   if(m.type==='act')return command(id,m);
   if(started&&m.gameId===gameId&&m.term===term){
    if(m.type==='bind'&&mode==='host')return rememberProof(id,m.key);
@@ -3264,6 +3260,9 @@ function connectTable(){
   const s=m.s;
   if(m.type==='pass'&&s.term===term+1&&roomIds().includes(s.lead)&&s.v>serial)return adopt(s);
   if(s.lead!==lead||s.term<term||s.term===term&&s.v<serial)return;
+  if(m.type==='state'&&latest&&s.term===term&&s.v===serial&&s.gameId===gameId&&phase!=='wait'&&s.started===started&&s.phase===phase){
+    lastPing=Date.now();if(started){tEnd=s.tl?lastPing+s.tl:0;latest.tl=s.tl}return
+  }
   if(m.type==='retry')notifyUI('The table changed. Try again.');
   if(m.type==='state'||m.type==='retry')receiveState(s)
  };
@@ -3285,7 +3284,7 @@ function connectTable(){
     const next=latest?chooseLeader(latest):owner||ids[0];
     if(!next)return;
     if(!latest){lead=next;if(next===selfId())startTable();else hello();return}
-    const updated=copyState(latest);updated.lead=next;updated.term++;updated.v++;
+    const updated=copyState(latest);if(started&&tEnd)updated.tl=Math.max(1,tEnd-Date.now());updated.lead=next;updated.term++;updated.v++;
     known=ids;adopt(updated);return
    }
    if(known.join('|')===ids.join('|'))return;
@@ -3293,10 +3292,13 @@ function connectTable(){
    if(mode==='host')started?reconcileGame():reconcileLobby();
    else{if(!latest)hello();refreshTools()}
  };
- setInterval(()=>{if(launched&&mode==='guest'&&(!latest||phase==='wait'||Date.now()-lastPing>12000)){hello();lastPing=Date.now()}},1600);
+ const resumeSync=()=>{if(launched&&mode==='guest'&&!document.hidden){lastPing=Date.now();hello()}};
+ window.addEventListener('online',resumeSync);
+ document.addEventListener('visibilitychange',resumeSync);
+ setInterval(()=>{if(launched&&mode==='guest'&&(!latest||phase==='wait'||Date.now()-lastPing>6500)){hello();lastPing=Date.now()}},1600);
  F4T.refresh()
 }
-let lastPing=Date.now();
+let lastPing=Date.now(),handoff=null;
 
 let toolsView='',toolsKey='',pendingChoice=null,restoreGame=null;
 function closeTools(){toolsView='';toolsKey='';pendingChoice=null;restoreGame=null;if($('tools').open)$('tools').close()}
@@ -3407,9 +3409,8 @@ function renderSeats(){
   prepareSeats();
   $('seats').innerHTML=seatColors(cfg.players).map(k=>'<div class="seat lineup">'+outfit(k,localLook(k),true,false)+'<select id="s-'+k+'" aria-label="'+NAME[k]+' seat"><option value="human">Player</option><option value="ai">Computer</option></select>'+teamTag(k,true,cfg.players)+'</div>').join('');
   for(const k of seatColors(cfg.players)){const e=$('s-'+k);e.value=DEF[k]||'ai';e.onchange=()=>DEF[k]=e.value}
-  $('startBtn').disabled=cfg.players<required();
-  $('err').textContent=cfg.players<required()?'Teams of '+cfg.teams+' need at least '+required()+' players.':'';
-  refreshPickers()
+  $('err').textContent=teamIssue(liveKeys());
+  $('startBtn').disabled=!!teamIssue(liveKeys());
 }
 function openSetup(){
   menuErr('');show('menu',false);show('setup',true);
@@ -3417,7 +3418,7 @@ function openSetup(){
 }
 $('oCount').addEventListener('change',()=>{cfg.players=Number($('oCount').value);saveCfg();renderSeats();});
 function startLocal(){
-  if(mode!=='local'||cfg.players<required()||started)return;
+  if(mode!=='local'||teamIssue(liveKeys())||started)return;
   started=true;
   mode='local';
   players=playOrder(cfg.players).map(k=>{const ai=$('s-'+k).value==='ai';return{color:k,team:cfg.sides?.[k],skin:localLook(k),ai,owner:ai?null:'local',name:NAME[k],tokens:[]};});
