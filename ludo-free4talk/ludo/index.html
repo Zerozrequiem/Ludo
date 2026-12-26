@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ludo</title>
-<meta name="application-name" content="Ludo">
+<title>LUDO-0</title>
+<meta name="application-name" content="LUDO-0">
 <script>
 const legacyLudoUrl = location.origin === "https://zerozrequiem.github.io" &&
   /^\/Ludo\/ludo-free4talk\/ludo\/(?:index\.html)?$/.test(location.pathname);
@@ -102,14 +102,14 @@ h1{margin:0;font-size:40px;line-height:1.05;font-weight:700;letter-spacing:1px}
 h1 b:nth-child(1){color:var(--blue)}h1 b:nth-child(2){color:var(--yellow)}h1 b:nth-child(3){color:var(--green)}h1 b:nth-child(4){color:var(--red)}
 .btn{background:#ffffff14;border:1px solid #ffffff30;color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px}
 .btn:hover{background:#ffffff24}.btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,.die:focus-visible,.token:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn:focus-visible,.die:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btn.primary{background:var(--yellow);color:#1b1b1b;border:0;font-weight:600}
 .room{color:var(--mute);font-size:15px}
 .net{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:30;margin:0;background:#f59e0b;color:#1b1b1b;font-weight:600;padding:10px 16px;border-radius:12px;box-shadow:0 8px 20px #0008}.net[hidden]{display:none}
 .room b{color:var(--ink);letter-spacing:2px}
 </style>
-<p hidden id="turnCue" role="status"></p><button type="button" hidden id="takeBack">Bot playing · I’m back</button><p id="notice" role="status" hidden></p><p class="net" id="net" hidden></p>
-<header><span class="brand"><span class="logo"><h1>Ludo</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn" id="manage" title="Manage room" aria-label="Manage room"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Manage room</span><small id="roomCount"></small></button><button class="btn square" id="settingsBtn" title="Settings" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button class="btn square" id="helpBtn" title="How to play" aria-label="How to play"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.3Q12 12.2 12 13.4M12 16.5v.15"/></svg></button></nav></header>
+<p id="notice" role="status" hidden></p><p class="net" id="net" hidden></p>
+<header><span class="brand"><span class="logo"><h1>LUDO-0</h1></span><span class="credit hd">Made by <b>Near</b> &amp; <b>Azadar</b></span></span><span class="room" id="roomTag"></span><nav><button class="btn" id="manage" title="Manage room" aria-label="Manage room"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2q0-5 7-5t7 5v2M16 5q5 3 0 6M18 14q4 0 4 6"/></svg><span>Manage room</span><small id="roomCount"></small></button><button class="btn square" id="settingsBtn" title="Settings" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button class="btn square" id="helpBtn" title="How to play" aria-label="How to play"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.3Q12 12.2 12 13.4M12 16.5v.15"/></svg></button></nav></header>
 
 <style>
 main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;padding:0 14px 30px;width:100%;max-width:1100px}
@@ -164,13 +164,13 @@ main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:fle
 .log li:first-child{color:var(--ink)}
 .small{font-size:13px;color:var(--mute);margin:0}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="pdefs"></defs></svg><main><div class="wrap"><div class="inner"><svg id="board" viewBox="0 0 15 15" aria-label="Ludo board"></svg><svg id="route" aria-hidden="true"></svg><div id="tokens"></div><div id="corners"></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="pdefs"></defs></svg><main><div class="wrap"><div class="inner"><svg id="board" viewBox="0 0 15 15" aria-label="LUDO-0 board"></svg><svg id="route" aria-hidden="true"></svg><div id="tokens"></div><div id="corners"></div></div></div>
   <div class="side">
     <div class="card">
-      <div class="topline"><h3 id="turnLabel">Current turn</h3><span id="dieRead" hidden></span><p class="tmr" id="tmr"></p></div><p class="turn" id="turn"><span class="dot"></span>Ready</p>
+      <div class="topline"><h3 id="turnLabel">Current turn</h3><span hidden id="turnCue" role="status"></span><span id="dieRead" hidden></span><p class="tmr" id="tmr"></p></div><p class="turn" id="turn"><span class="dot"></span>Ready</p>
       <button id="rollNow" class="btn primary full" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.6" d="M8 8h.01M12 12h.01M16 16h.01"/></svg>Roll</button>
       <div class="cd tray" id="tray" hidden></div><div id="quick" hidden></div>
-      <p class="hint" id="hint"></p><p class="hint" id="previewNote" role="status" hidden></p>
+      <button type="button" hidden id="takeBack">Bot playing · I’m back</button><p class="hint" id="hint"></p><p class="hint" id="previewNote" role="status" hidden></p>
     </div>
     <div class="card"><div class="topline"><h3>Players</h3><span id="playersCount"></span></div><div id="players"></div><div class="teamrow" id="teamRow" hidden><span>Teams</span><button class="btn" data-tm="0">Off</button><button class="btn" data-tm="2">Of 2</button><button class="btn" data-tm="3">Of 3</button></div></div>
     <details id="history"><summary>Move history</summary><ul class="log" id="log"></ul></details>
@@ -317,9 +317,6 @@ dialog h2{font-size:24px}dialog h3{margin:22px 0 10px}dialog p{color:var(--mute)
 .identity .pf-name{height:24px;flex:1;width:108px}.identity .pf-avatar{width:30px;height:30px;border-radius:50%;flex:none}
 .member .btn{color:#e0dcff;background:#9382fa20}
 .help{margin:15px 0 0;font-size:12px}.waitMsg,#restoreErr{color:#ffd3a1}
-iframe.pf-name{background:#fff;color-scheme:only light}
-@supports (mix-blend-mode:screen) and (filter:invert(1)){iframe.pf-name{filter:invert(1);mix-blend-mode:screen}}
-@media(forced-colors:active){iframe.pf-name{filter:none;mix-blend-mode:normal}}
 .award{width:86px;margin:7px auto 13px;filter:drop-shadow(0 4px 10px #ffbc4552)}
 @media(max-height:780px),(max-width:930px){
  .side{gap:8px}.card{padding:12px 14px}.pl{padding:5px 6px}.mini,.pl.cur .mini{width:31px;height:31px}
@@ -1091,12 +1088,7 @@ html{overflow-x:clip}
 #players .tchip{font-weight:700;letter-spacing:.01em;color:#15121a}
 #players .sub{line-height:1.43}
 #players .pl .sfx.away{color:#f4d193}
-#turnCue,#takeBack{position:fixed;left:50%;transform:translateX(-50%);z-index:94;top:9px;max-width:92vw;white-space:nowrap;box-shadow:0 6px 24px #0007;border-radius:12px;font:700 14px DM,system-ui}
-#turnCue{margin:0;padding:10px 18px;pointer-events:none;background:#1c1813f7;color:#ffe5ad;border:1px solid #ffe7b68a;animation:cueIn .19s ease-out}
-#turnCue:before{content:'';display:inline-block;width:10px;height:10px;background:var(--active);border-radius:50%;outline:1px solid #fffa;margin-right:10px}
-#takeBack{padding:10px 16px;min-height:42px;color:#21170b;background:#f2d596;border:1px solid #fff3c1}
 #notice{pointer-events:none}
-@keyframes cueIn{from{opacity:.2;transform:translate(-50%,-6px)}}
 .token:not(.shared)>svg{filter:drop-shadow(0 .12cqw .1cqw #160b084d)}
 .token[data-dark="1"]>svg{filter:drop-shadow(0 0 .08cqw #f0ebdecc) drop-shadow(0 .1cqw .14cqw #120d0f80)}
 #win .matchNotes{border-top:1px solid #e6ce985c;padding:13px 5px 2px;margin-top:12px;text-align:left}
@@ -1122,7 +1114,6 @@ html{overflow-x:clip}
 #turn .turnFace{grid-template:100% / 100%;margin-left:2px}
 #turn .turnFace iframe{min-width:0;min-height:0;max-height:100%}
 #turn .sfx{margin-right:5px}
-#turnCue{background:#211c15;top:5px;padding:8px 16px}
 #turn .turnFace + .nm{line-height:1.2}
 #turn .turnFace + .nm iframe{height:24px}
 #turn .turnFace + .nm + .sfx:empty{display:none}
@@ -1131,21 +1122,27 @@ html{overflow-x:clip}
 @media(max-width:519px),(max-width:960px) and (max-aspect-ratio:1.1999/1){
  .side .card:first-child{padding-top:7px}
 }
-@media(max-width:519px),(max-width:960px) and (max-aspect-ratio:1.1999/1){
- body:has(:is(#turnCue,#takeBack):not([hidden])) .brand{visibility:hidden}
- #turnCue,#takeBack{left:6px;top:5px;transform:none;border-radius:9px;font-size:13px;min-height:35px;padding:8px 10px;animation:none}
- #turnCue:before{width:9px;height:9px;margin-right:6px}
- @media(max-width:375px){#turnCue,#takeBack{padding:7px;font-size:12px}}
-}
-@media(min-width:1050px) and (min-height:490px) and (min-aspect-ratio:2/1){
- body:not(.nopanel) :is(#turnCue,#takeBack){left:calc(50% - var(--width)/2 + var(--left)/2);top:calc(50% - var(--size)/2 + 6px);width:calc(var(--left) - 14px);padding:10px 3px;white-space:normal;text-align:center;font-size:13px}
- body:not(.nopanel):has(:is(#turnCue,#takeBack):not([hidden])) .brand{visibility:hidden}
-}
 #players .mini .rejoining{width:64%;height:64%}
+</style><style>
+header h1{white-space:nowrap}
+@media(min-width:1050px) and (min-height:490px) and (min-aspect-ratio:2/1){body:not(.nopanel) header h1{font-size:clamp(32px,2.9vw,44px)}}
+@media(max-width:380px){header h1{font-size:clamp(24px,8vw,30px)}}
+iframe.pf-name{background:transparent!important;color-scheme:normal;border:0}
+.token{ -webkit-tap-highlight-color:transparent }
+.token:focus,.token:focus-visible{outline:none}
+@media(forced-colors:active){.token.mv:focus-visible:before{border:2px solid Highlight;border-radius:50%}}
+.topline:has(#turnCue:not([hidden])) #turnLabel{display:none}
+#turnCue{font:700 11px DM,system-ui;color:#ffe3a0;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 9px #ffcd6444}
+#turnCue:before{content:"";display:inline-block;background:var(--active);border-radius:50%;width:8px;height:8px;outline:1px solid #fffc;margin:0 7px 0 2px}
+.side .card:first-child:has(#takeBack:not([hidden])) :is(#hint,#previewNote){display:none!important}
+#takeBack{grid-area:4/1;align-self:center;border-radius:8px;background:#f2d596;color:#21170b;font:700 13px DM,system-ui;min-height:34px;border:1px solid #ffe7b9;cursor:pointer}
+#preferences>#returnInSettings{display:none}
+body.nopanel:has(#takeBack:not([hidden])) #preferences>#returnInSettings{display:flex}
+@media(max-width:519px),(max-width:960px) and (max-aspect-ratio:1.1999/1){#takeBack{grid-area:3/1/4/3}}
 </style><div id="pawnLens" aria-hidden="true" hidden></div>
 <div class="ov" id="menu">
   <div class="modal">
-    <div class="welcome"><h2>Ludo</h2><p class="credit top">Made by <b>Near</b> &amp; <b>Azadar</b></p>
+    <div class="welcome"><h2>LUDO-0</h2><p class="credit top">Made by <b>Near</b> &amp; <b>Azadar</b></p>
     <p>Connecting to the Free4Talk table…</p></div>
     <div id="onlineFields" hidden>
     <label class="field" for="nameIn">Your name</label>
@@ -1161,7 +1158,7 @@ html{overflow-x:clip}
 
 <div class="ov" id="setup" hidden>
   <div class="modal">
-    <h2>Ludo</h2><div class="byline">Made by Near &amp; Azadar</div>
+    <h2>LUDO-0</h2><div class="byline">Made by Near &amp; Azadar</div>
     <div class="seat"><label for="oCount">Number of players</label><select id="oCount"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option></select></div>
     <div id="seats"></div>
     <details><summary>Advanced settings</summary><div class="set" id="oSet"></div></details>
@@ -1193,7 +1190,7 @@ html{overflow-x:clip}
 <div class="topline"><h2 id="figureTitle">Choose your pawn</h2><button id="closeCloset" class="btn" aria-label="Close">×</button></div>
 <div id="fitOwner"><span id="fitDot" class="dot"></span><span id="fitName"></span><select id="fitSeat" aria-label="Choose a seat"></select></div>
 <div id="swatches" hidden></div><div id="fitChoices"></div><p id="fitNote"></p></dialog>
-<dialog id="preferences" aria-labelledby="preferences-title"><div class="topline"><h2 id="preferences-title">Settings</h2><button class="btn closeIcon" id="close-preferences" aria-label="Close">×</button></div><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button></dialog><dialog id="ruleBook" aria-labelledby="ruleBook-title"><div class="topline"><h2 id="ruleBook-title">How to play</h2><button class="btn closeIcon" id="close-ruleBook" aria-label="Close">×</button></div><p id="rules"></p></dialog><dialog id="playerInfo" aria-labelledby="playerInfo-title"><div class="topline"><h2 id="playerInfo-title">Player stats</h2><button class="btn closeIcon" id="close-playerInfo" aria-label="Close">×</button></div><div id="statWho"></div><dl id="statNumbers"></dl></dialog><dialog id="tools" aria-labelledby="toolsTitle"><div class="topline"><h2 id="toolsTitle">Manage room</h2><button class="btn" id="closeTools" aria-label="Close">×</button></div><div class="tabs" id="roomTabs"><button id="roomPeople">Players</button><button id="roomRanks">Leaderboard</button></div><div id="roomScores" hidden></div><div id="toolBody"></div><div id="roomActions" hidden><div class="addrow" id="addRow" hidden><button class="btn" id="addCpu">+ Computer</button><button class="btn" id="addHum">+ Person</button></div><p class="small" id="addNote" hidden>Friends can join any time with your room link.</p><button id="endBtn" class="btn" hidden>End game</button></div></dialog>
+<dialog id="preferences" aria-labelledby="preferences-title"><div class="topline"><h2 id="preferences-title">Settings</h2><button class="btn closeIcon" id="close-preferences" aria-label="Close">×</button></div><button class="btn" id="returnInSettings">Bot playing · I’m back</button><button class="btn square" id="panelBtn" title="Hide panel" aria-label="Hide panel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>Hide panel</span></button><button class="btn square" id="sndBtn" title="Sound on" aria-label="Sound on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Sound on</span></button><button class="btn square" id="menuBtn" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Menu</span></button></dialog><dialog id="ruleBook" aria-labelledby="ruleBook-title"><div class="topline"><h2 id="ruleBook-title">How to play</h2><button class="btn closeIcon" id="close-ruleBook" aria-label="Close">×</button></div><p id="rules"></p></dialog><dialog id="playerInfo" aria-labelledby="playerInfo-title"><div class="topline"><h2 id="playerInfo-title">Player stats</h2><button class="btn closeIcon" id="close-playerInfo" aria-label="Close">×</button></div><div id="statWho"></div><dl id="statNumbers"></dl></dialog><dialog id="tools" aria-labelledby="toolsTitle"><div class="topline"><h2 id="toolsTitle">Manage room</h2><button class="btn" id="closeTools" aria-label="Close">×</button></div><div class="tabs" id="roomTabs"><button id="roomPeople">Players</button><button id="roomRanks">Leaderboard</button></div><div id="roomScores" hidden></div><div id="toolBody"></div><div id="roomActions" hidden><div class="addrow" id="addRow" hidden><button class="btn" id="addCpu">+ Computer</button><button class="btn" id="addHum">+ Person</button></div><p class="small" id="addNote" hidden>Friends can join any time with your room link.</p><button id="endBtn" class="btn" hidden>End game</button></div></dialog>
 <div class="ov" id="win" hidden>
   <div class="modal" style="text-align:center">
 <div id="glints" aria-hidden="true"></div>
@@ -1261,7 +1258,7 @@ const PFB='https://www.free4talk.com/external-app-client.html';
 function pfFrame(type,id,o){
   o=o||{};
   let q='type='+type+'&id='+encodeURIComponent(id);
-  if(type==='name')q+='&fontSize='+(o.fs||'16px')+'&fontFamily=system-ui%2C%20%27Segoe%20UI%27%2C%20Roboto%2C%20sans-serif&fontWeight=600&color=%23080c13&textAlign=left&whiteSpace=nowrap&overflow=hidden&textOverflow=ellipsis';
+  if(type==='name')q+='&fontSize='+(o.fs||'16px')+'&fontFamily=system-ui%2C%20%27Segoe%20UI%27%2C%20Roboto%2C%20sans-serif&fontWeight=600&color=%23fff8ee&textAlign=left&whiteSpace=nowrap&overflow=hidden&textOverflow=ellipsis';
   else q+='&width=100%25&height=100%25';
   const f=document.createElement('iframe');
   f.src=PFB+'?'+q;
@@ -2311,6 +2308,7 @@ function backAtTable(p){
  if(!p||!p.away||p.ai||!started||winner)return;
  humanInput(p);log(NAME[p.color]+' is back.');render()
 }
+$('returnInSettings').onclick=()=>{$('takeBack').click();$('preferences').close()};
 $('takeBack').onclick=()=>{if(F4()&&started)sendCommand({do:'back'})};
 function clearCue(){
  clearTimeout(cueTimeout);show('turnCue',false);cueOwner=''
@@ -3205,7 +3203,7 @@ function adopt(state){
  }else lobbyF();
  hold=false;
  if(mode==='host'){
-   notifyUI('You’re now the Ludo host.');
+   notifyUI('You’re now the LUDO-0 host.');
    if(!started)return reconcileLobby();
    reconcileGame(true);share();continueGame()
  }else if(lead)F4T.send(lead,{type:'hello'})
@@ -3348,7 +3346,7 @@ function refreshTools(){
  }else if(pendingChoice){
   const a=pendingChoice;
   title={add:'Add player?',give:'Give up your seat?',host:'Transfer hosting?',takebot:'Replace computer?'}[a.do];
-  h=person(a.id,'','')+'<p>'+({add:'The new player starts at base. Existing pawns keep their squares.',give:'They take over '+NAME[a.color]+' with all your pawns, rolls and captures. You’ll watch the game. Your host role stays unchanged.',host:'They’ll manage the Ludo table. Both of you keep your seats. If Free4Talk closes the app when its original owner leaves, reopen Ludo and choose Resume last game.',takebot:'They’ll take over '+NAME[a.color]+' and keep its progress.'})[a.do]+'</p><div class="row"><button class="btn" data-act="back">Cancel</button><button class="btn primary" data-act="yes">Confirm</button></div>'
+  h=person(a.id,'','')+'<p>'+({add:'The new player starts at base. Existing pawns keep their squares.',give:'They take over '+NAME[a.color]+' with all your pawns, rolls and captures. You’ll watch the game. Your host role stays unchanged.',host:'They’ll manage the LUDO-0 table. Both of you keep your seats. If Free4Talk closes the app when its original owner leaves, reopen LUDO-0 and choose Resume last game.',takebot:'They’ll take over '+NAME[a.color]+' and keep its progress.'})[a.do]+'</p><div class="row"><button class="btn" data-act="back">Cancel</button><button class="btn primary" data-act="yes">Confirm</button></div>'
  }else{
   const hand=id=>host&&id!==lead?roleButton('host',id,'Make host'):'';
   h='';
@@ -3478,10 +3476,10 @@ if(window.F4T){
   /* Inside Free4Talk the start screen is only a status screen: no name, no room code, no create/join/offline. */
   const mm=$('menu').querySelector('.modal');
   [...mm.children].forEach(el=>{if(!el.matches('.welcome,h2,p'))el.style.display='none';});
-  mm.querySelector('h2').textContent='Ludo';
+  mm.querySelector('h2').textContent='LUDO-0';
   mm.querySelector('p:not([class])').textContent='Connecting to the Free4Talk table…';
   ['menuBtn','leaveBtn','winMenu'].forEach(id=>{$(id).style.display='none';});
-  const lb=$('lobby');lb.querySelector('h2').textContent='Ludo';
+  const lb=$('lobby');lb.querySelector('h2').textContent='LUDO-0';
   lb.querySelector('p').hidden=true;
   $('roomCode').style.display='none';$('linkOut').closest('.row').style.display='none';
   $('specBtn').addEventListener('click',()=>{sendCommand({do:'sit'});});
